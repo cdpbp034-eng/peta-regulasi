@@ -20,7 +20,7 @@ def strip_html(s):
     return ws(BeautifulSoup(s or "", "lxml").get_text(" "))
 
 
-def excerpt(s, n=700):
+def excerpt(s, n=20000):  # full summaries are kept in ringkasan.json; the dashboard row keeps a shorter cut
     s = ws(s)
     if len(s) <= n:
         return s

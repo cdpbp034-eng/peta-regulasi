@@ -15,7 +15,7 @@ git fetch -q origin main; git reset -q --hard origin/main
 .venv\Scripts\python -m scraper.run $mode $src
 # Simpan hasil di luar repo, supaya bisa digabung ke versi GitHub terbaru tanpa menarik ulang.
 New-Item -ItemType Directory -Force $tmp | Out-Null
-Copy-Item docs\data\regulasi.json, docs\data\meta.json $tmp -Force
+Copy-Item docs\data\regulasi.json, docs\data\meta.json, docs\data\ringkasan.json $tmp -Force -ErrorAction SilentlyContinue
 $ok = $false
 for ($i = 1; $i -le 5 -and -not $ok; $i++) {
     git fetch -q origin main; git reset -q --hard origin/main

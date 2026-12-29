@@ -1,56 +1,56 @@
 {
- "diperbarui": "2026-12-29T08:07:01+00:00",
+ "diperbarui": "2026-12-29T09:13:41+00:00",
  "mode": "quick",
- "total": 2618,
+ "total": 2620,
  "sumber": {
   "OJK": {
    "jumlah": 1178,
-   "terakhir_berhasil": "2026-12-29T07:31:06+00:00",
-   "baru": 1,
+   "terakhir_berhasil": "2026-12-29T09:13:10+00:00",
+   "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T07:31:06+00:00",
+   "dicoba": "2026-12-29T09:13:10+00:00",
    "log": [
-    "OJK tahun semua: 20 baris dibaca"
+    "OJK tahun semua: 10 baris dibaca"
    ]
   },
   "BI": {
    "jumlah": 731,
-   "terakhir_berhasil": "2026-12-29T07:31:07+00:00",
+   "terakhir_berhasil": "2026-12-29T09:13:11+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T07:31:07+00:00",
+   "dicoba": "2026-12-29T09:13:11+00:00",
    "log": [
     "BI: 0 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2026-12-29T07:32:26+00:00",
-   "baru": 169,
+   "terakhir_berhasil": "2026-12-29T09:13:15+00:00",
+   "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T07:32:26+00:00",
+   "dicoba": "2026-12-29T09:13:15+00:00",
    "log": [
-    "DSN-MUI: 169 fatwa baru"
+    "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 263,
-   "terakhir_berhasil": "2026-12-29T07:32:40+00:00",
+   "terakhir_berhasil": "2026-12-29T09:13:31+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T07:32:40+00:00",
+   "dicoba": "2026-12-29T09:13:31+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
   },
   "PPATK": {
-   "jumlah": 94,
-   "terakhir_berhasil": "2026-12-29T07:32:48+00:00",
-   "baru": 0,
+   "jumlah": 96,
+   "terakhir_berhasil": "2026-12-29T09:13:41+00:00",
+   "baru": 2,
    "galat": "",
-   "dicoba": "2026-12-29T07:32:48+00:00",
+   "dicoba": "2026-12-29T09:13:41+00:00",
    "log": [
-    "PPATK: 0 dokumen baru"
+    "PPATK: 2 dokumen baru"
    ]
   },
   "KNEKS": {
@@ -63,10 +63,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2026-12-29T07:33:20+00:00",
+   "terakhir_berhasil": "2026-12-29T09:13:41+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T07:33:20+00:00",
+   "dicoba": "2026-12-29T09:13:41+00:00",
    "log": []
   },
   "LPS": {

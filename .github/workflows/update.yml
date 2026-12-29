@@ -1,0 +1,49 @@
+name: Perbarui data regulasi
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # setiap jam: halaman terbaru tiap sumber
+    - cron: "41 19 * * 6"  # Minggu 02.41 WIB: penarikan penuh + cek ulang status BI
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "quick (terbaru) atau full (semua)"
+        default: full
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Uji parser
+        run: python tests/test_parsers.py
+      - name: Tarik data
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "41 19 * * 6" ]; then MODE=full; else MODE=quick; fi
+          fi
+          python -m scraper.run "$MODE"
+      - name: Simpan hasil
+        run: |
+          git config user.name "peta-regulasi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Data regulasi $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

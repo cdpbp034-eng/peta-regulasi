@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta Regulasi — OJK, BI, DSN-MUI, Bappebti, PPATK, KNEKS, AAOIFI</title>
+<meta name="description" content="Dashboard regulasi keuangan dan syariah Indonesia, diperbarui otomatis.">
+<link rel="preload" href="assets/hero.jpg" as="image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%230064ff%27/%3E%3Cpath d=%27M5 10l7-4 7 4M7 10v7M10.5 10v7M13.5 10v7M17 10v7M5 19h14%27 stroke=%27white%27 stroke-width=%271.6%27 fill=%27none%27/%3E%3C/svg%3E">
+<style>html,body{margin:0;background:#eef3ff}#dash-root{max-width:1440px;margin:0 auto;padding:16px;--font-anthropic-serif:Georgia,serif;--font-anthropic-sans:system-ui,sans-serif;--cds-font-weight-medium:600}
+.dash-select{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;padding:8px 30px 8px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%230b1f4d'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}</style>
+<script src="assets/d3.min.js"></script>
+<script src="assets/dash.js"></script>
+</head><body><div id="dash-root">
+<style>@font-face{font-family:NxSerif;src:url(assets/fonts/serif-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:NxSerif;src:url(assets/fonts/serif-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:NxSans;src:url(assets/fonts/sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:NxSans;src:url(assets/fonts/sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:NxSans;src:url(assets/fonts/sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:NxSans;src:url(assets/fonts/sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+#dash-root{--dash-gutter:0}
+.nx{container-type:inline-size;position:relative;font-family:NxSans,var(--font-anthropic-sans);color:#0b1f4d;background:linear-gradient(180deg,#eef4ff 0%,#dde8fc 100%);border-radius:28px;padding:clamp(14px,3cqi,32px);overflow:hidden;--ink:#0b1f4d;--muted:#4b5b7e;--line:rgba(255,255,255,.65);--glass:rgba(255,255,255,.5);--glass2:rgba(255,255,255,.7);--ojk:#0a2a6b;--bi:#0064ff;--ok:#12a37f;--bad:#e5484d;--warn:#f5a524;--na:#a7b4cc}
+.nx *{box-sizing:border-box}
+.nx a{color:inherit}
+.nx-glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px rgba(0,40,120,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+.nx-sec{margin-top:clamp(14px,2.4cqi,22px)}
+.nx-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-radius:18px}
+.nx-filters .dash-select{color:#0b1f4d;max-width:min(210px,100%);text-overflow:ellipsis;background-color:var(--glass2);border-radius:12px;border:1px solid var(--line);color:var(--ink)}
+.nx-filters .lbl{font-size:12px;color:var(--muted);padding:0 6px}
+.nx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(12px,2cqi,20px)}
+.nx-card{padding:clamp(14px,2.2cqi,20px)}
+.nx-card h2{margin:0 0 4px;font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:28px;letter-spacing:-.01em}
+.nx-card .cap{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.rg-chartbox{position:relative;min-height:220px}
+.rg-chartbox text{fill:#4b5b7e;font-size:11px}
+.rg-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.rg-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rg-tip{position:absolute;pointer-events:none;background:rgba(10,30,80,.94);color:#fff;border-radius:10px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:5}
+.rg-tablewrap{overflow:auto;max-height:620px;border-radius:14px}
+.rg-table{width:100%;border-collapse:collapse;font-size:13px}
+.rg-table th{position:sticky;top:0;z-index:1;background:rgba(242,246,255,.97);text-align:left;font-weight:var(--cds-font-weight-medium);font-size:11.5px;color:var(--muted);padding:9px 10px;border-bottom:1px solid rgba(11,31,77,.12)}
+.rg-table td{padding:10px;border-bottom:1px solid rgba(11,31,77,.08);vertical-align:top}
+.rg-table tr:hover td{background:rgba(0,100,255,.05)}
+.rg-table td.rg-no{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rg-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;color:#fff;background:var(--ojk)}
+.rg-badge.bi{background:var(--bi);color:#fff}
+.rg-table a{text-decoration:none;font-weight:var(--cds-font-weight-medium)}.rg-table a:hover{text-decoration:underline}
+.rg-count{font-size:12px;color:var(--muted);margin:0 0 10px}
+.rg-err{color:var(--bad)}
+.rg-st{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;white-space:nowrap;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.rg-st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--na)}
+.rg-st.ok::before{background:var(--ok)}.rg-st.bad::before{background:var(--bad)}.rg-st.warn::before{background:var(--warn)}
+.rg-oleh{font-size:11px;color:var(--muted);margin-top:3px}
+.rg-table details{margin-top:5px;font-size:12px;color:var(--muted)}
+.rg-table details summary{cursor:pointer;color:#0064ff}
+.rg-table details p{margin:5px 0 0;max-width:72ch;line-height:1.5}
+.nx-notes{padding:14px 18px;font-size:13px;color:var(--muted)}
+.nx-notes summary{cursor:pointer;color:var(--ink)}
+.nx-notes p{line-height:1.55;max-width:90ch}
+@media print{.nx{background:#e4e2dc}.rg-tablewrap{max-height:none}}
+
+.nx-photo{position:relative;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,250px);grid-template-rows:auto auto 1fr auto;grid-template-areas:"top top top" "head head head" "l . r" "bar bar bar";gap:clamp(10px,1.6cqi,18px);padding:clamp(12px,2cqi,22px);min-height:clamp(640px,60cqi,780px);box-shadow:0 24px 60px rgba(0,50,160,.25)}
+.nx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
+.nx-veil{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,32,120,.35) 0%,rgba(0,40,140,.05) 40%,rgba(0,30,90,0) 60%,rgba(4,18,60,.38) 100%)}
+.nx-photo>*:not(.nx-bg):not(.nx-veil){position:relative;z-index:1}
+.nx-photo>.nx-bg{z-index:0}
+.nx-top{grid-area:top;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nx-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-right:auto;letter-spacing:-.01em;color:#fff}
+.nx-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#0064ff;color:#fff;box-shadow:0 6px 16px rgba(0,100,255,.45)}
+.nx-nav{display:flex;gap:4px;padding:4px;border-radius:999px}
+.nx-nav a{font-size:12.5px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:999px}
+.nx-nav a{color:#fff}.nx-nav a:first-child{background:#fff;color:#0b1f4d}
+.nx-asof{font-size:12px;color:#fff;padding:8px 13px;border-radius:999px}
+.nx-head{grid-area:head;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(10px,3cqi,34px) 0 0 clamp(0px,17cqi,240px);color:#fff}
+.nx-pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;padding:5px 12px 5px 5px;border-radius:999px}
+.nx-dots{display:flex}.nx-dots span{width:22px;height:22px;border-radius:50%;border:2px solid #eeede8;margin-left:-6px;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff}
+.nx-dots span:first-child{margin-left:0;background:var(--ojk)}.nx-dots span:nth-child(2){background:var(--bi)}.nx-dots span:nth-child(3){background:var(--ok)}
+.nx-h1{font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:clamp(38px,6.4cqi,76px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:16ch}
+.nx-h1 em{font-style:italic;color:#bcd6ff}.nx-h1{text-shadow:0 2px 24px rgba(0,30,100,.35)}
+.nx-sub{margin:0;color:rgba(255,255,255,.9);max-width:46ch;line-height:1.55;font-size:14px}
+.nx-colL{grid-area:l;display:flex;flex-direction:column;gap:12px;align-self:end}
+.nx-colR{grid-area:r;display:flex;flex-direction:column;gap:12px;align-self:end}
+.nx-k{padding:16px;border-radius:22px}
+.nx-k .t{font-size:12px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.nx-k .t span{font-weight:500;color:var(--muted)}
+.nx-big{font-family:NxSerif,var(--font-anthropic-serif);font-size:clamp(36px,4.4cqi,52px);line-height:1;font-variant-numeric:tabular-nums;min-height:1em}
+.nx-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(11,31,77,.14)}
+.nx-rows div{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--muted)}
+.nx-rows b{font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nx-rows i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.nx-ft{font-size:12px;font-weight:600;margin:0 0 6px}
+.nx-donut{position:relative;height:118px}
+.nx-leg{display:grid;gap:5px;margin-top:10px;font-size:11.5px}
+.nx-leg div{display:flex;align-items:center;gap:6px}.nx-leg i{width:8px;height:8px;border-radius:2px;flex:none}.nx-leg b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.nx-bar{grid-area:bar;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px;border-radius:999px;justify-self:center;width:min(760px,100%)}
+.nx-bar .ic{width:38px;height:38px;border-radius:50%;background:#0064ff;display:grid;place-items:center;flex:none}
+.nx-bar input{flex:1 1 200px;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);outline:none;padding:8px 4px}
+.nx-bar input::placeholder{color:#5b6b8e}
+.nx-bar a{font-size:12.5px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--line)}
+.nx-glass{background:rgba(255,255,255,.52)}
+@container (max-width:860px){.nx-photo{grid-template-columns:1fr 1fr;grid-template-areas:"top top" "head head" "gap gap" "l r" "bar bar";grid-template-rows:auto auto minmax(260px,1fr) auto auto;min-height:0}.nx-bg{position:relative;inset:auto;grid-area:gap;height:100%;min-height:280px;border-radius:18px;object-position:82% 20%}.nx-veil{display:none}.nx-photo{background:linear-gradient(180deg,#0037b8,#0064ff 55%,#3d8bff)}.nx-head{padding-left:0}.nx-nav{display:none}.nx-bar{border-radius:22px}}
+@container (max-width:540px){.nx-photo{grid-template-columns:1fr;grid-template-areas:"top" "head" "gap" "l" "r" "bar"}.nx-h1{font-size:40px}}
+.nx-rows7{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.nx-rows7 b{font-size:20px}
+.nx-upd{margin:8px 0 0;font-size:11.5px;color:var(--muted)}.nx-upd b{font-weight:600;color:var(--ink)}
+.nx-h3{font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:22px;color:var(--ink);margin:14px 0 8px}
+.nx-src td.err{color:var(--bad)}
+.dash-skeleton{color:transparent!important;background:linear-gradient(90deg,rgba(11,31,77,.06),rgba(11,31,77,.12),rgba(11,31,77,.06));border-radius:6px;min-width:3ch;display:inline-block}
+</style>
+<div class="nx">
+  <section class="nx-photo" id="judul">
+    <img class="nx-bg" src="assets/hero.jpg" alt="Render 3D menara perbankan berdinding kaca dengan mahkota sirip vertikal di bawah langit biru">
+    <div class="nx-veil"></div>
+    <div class="nx-top" id="atas">
+      <div class="nx-brand"><span class="nx-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span>Peta Regulasi</div>
+      <nav class="nx-nav nx-glass" aria-label="Bagian halaman"><a href="#judul">Ringkasan</a><a href="#grafik-tahun">Grafik</a><a href="#daftar">Daftar</a><a href="#catatan">Catatan</a></nav>
+      <span class="nx-asof nx-glass">Diperbarui <span data-draw="updated">—</span></span>
+    </div>
+    <div class="nx-head">
+      <div class="nx-pill nx-glass"><span class="nx-dots"><span>O</span><span>B</span><span>✓</span></span><span><b data-draw="totalSemua" data-source="per_lembaga" data-field="jumlah" data-where="lembaga=Semua" class="dash-skeleton">—</b> regulasi dari 7 lembaga sudah terindeks</span></div>
+      <h1 class="nx-h1">Pantau Regulasi <em>Keuangan</em> Indonesia</h1>
+      <p class="nx-sub" id="ringkasan">Regulasi OJK, BI, PPATK, dan Bappebti, fatwa DSN-MUI, dokumen KNEKS, serta standar AAOIFI dalam satu layar, diperbarui otomatis setiap jam. Sebanyak <b data-draw="nTidak" data-source="per_lembaga" data-field="jumlah" data-where="lembaga=Tidak berlaku" class="dash-skeleton">—</b> di antaranya sudah tidak berlaku atau dicabut.</p>
+    </div>
+    <aside class="nx-colL" id="ringkasan-angka">
+      <div class="nx-k nx-glass" id="tile-total" data-embeddable>
+        <p class="t">Total terindeks <span>sejak 2013</span></p>
+        <div class="nx-big dash-skeleton" data-draw="tTotal" data-source="per_lembaga" data-field="jumlah" data-where="lembaga=Semua">—</div>
+        <div class="nx-rows nx-rows7"><div><span><i data-draw="sw_OJK"></i>OJK</span><b class="dash-skeleton" data-draw="t_OJK">—</b></div><div><span><i data-draw="sw_BI"></i>Bank Indonesia</span><b class="dash-skeleton" data-draw="t_BI">—</b></div><div><span><i data-draw="sw_DSN-MUI"></i>DSN-MUI</span><b class="dash-skeleton" data-draw="t_DSN-MUI">—</b></div><div><span><i data-draw="sw_Bappebti"></i>Bappebti</span><b class="dash-skeleton" data-draw="t_Bappebti">—</b></div><div><span><i data-draw="sw_PPATK"></i>PPATK</span><b class="dash-skeleton" data-draw="t_PPATK">—</b></div><div><span><i data-draw="sw_KNEKS"></i>KNEKS</span><b class="dash-skeleton" data-draw="t_KNEKS">—</b></div><div><span><i data-draw="sw_AAOIFI"></i>AAOIFI</span><b class="dash-skeleton" data-draw="t_AAOIFI">—</b></div></div>
+      </div>
+      <div class="nx-k nx-glass" id="tile-tidak" data-embeddable>
+        <p class="t">Tidak berlaku / dicabut <span>semua lembaga</span></p>
+        <div class="nx-big dash-skeleton" data-draw="tTidak" data-source="per_lembaga" data-field="jumlah" data-where="lembaga=Tidak berlaku">—</div>
+      </div>
+    </aside>
+    <aside class="nx-colR">
+      <div class="nx-k nx-glass" id="status-donut" data-embeddable>
+        <p class="nx-ft"><span>Status regulasi</span></p>
+        <div class="nx-donut" data-draw="donut" data-source="per_status"></div>
+        <div class="nx-leg">
+          <div><i style="background:var(--ok)"></i>Berlaku<b data-draw="sBerlaku" data-source="per_status" data-field="jumlah" data-where="kelompok=Berlaku">—</b></div>
+          <div><i style="background:var(--bad)"></i>Tidak berlaku / dicabut<b data-draw="sTidak" data-source="per_status" data-field="jumlah" data-where="kelompok=Tidak berlaku">—</b></div>
+          <div><i style="background:var(--warn)"></i>Diubah / dicabut sebagian<b data-draw="sUbah" data-source="per_status" data-field="jumlah" data-where="kelompok=Diubah">—</b></div>
+          <div><i style="background:var(--na)"></i>Belum ada status<b data-draw="sNa" data-source="per_status" data-field="jumlah" data-where="kelompok=Belum ada catatan">—</b></div>
+        </div>
+      </div>
+      <div class="nx-k nx-glass" id="terbit-2026"><p class="t">Terbit tahun ini <span data-draw="thnLabel">—</span></p><div class="nx-big dash-skeleton" data-draw="tahunIni">—</div><p class="nx-upd">Diperbarui <b data-draw="updated">—</b></p></div>
+    </aside>
+    <label class="nx-bar nx-glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input type="search" id="cari" placeholder="Cari judul, nomor, atau isi ringkasan" aria-label="Cari regulasi"><a href="#grafik-tahun">Grafik</a><a href="#daftar">Daftar</a></label>
+  </section>
+
+  <section class="nx-sec nx-filters nx-glass" id="filter">
+    <span class="lbl">Saring</span>
+    <select class="dash-select" data-draw="fLembaga" aria-label="Lembaga" data-source="regulasi"></select>
+    <select class="dash-select" data-draw="fTahun" aria-label="Tahun" data-source="regulasi"></select>
+    <select class="dash-select" data-draw="fSektor" aria-label="Sektor atau kategori" data-source="regulasi"></select>
+    <select class="dash-select" data-draw="fJenis" aria-label="Jenis regulasi" data-source="regulasi"></select>
+    <select class="dash-select" data-draw="fStatus" aria-label="Status" data-source="regulasi"></select>
+  </section>
+
+  <div class="nx-sec nx-grid">
+    <section class="nx-card nx-glass" id="grafik-tahun" data-embeddable>
+      <h2>Regulasi per tahun</h2>
+      <p class="cap">Berdasarkan tahun pada nomor regulasi, mengikuti filter di atas.</p>
+      <div class="rg-legend" data-draw="legend"></div>
+      <div class="rg-chartbox" data-draw="chartTahun" data-source="regulasi">—</div>
+    </section>
+    <section class="nx-card nx-glass" id="grafik-sektor" data-embeddable>
+      <h2>Per sektor dan kategori</h2>
+      <p class="cap">Sektor atau kategori menurut label tiap lembaga.</p>
+      <div class="rg-legend" data-draw="legend"></div>
+      <div class="rg-chartbox" data-draw="chart" data-source="regulasi">—</div>
+    </section>
+  </div>
+
+  <section class="nx-sec nx-card nx-glass" id="daftar">
+    <h2>Daftar regulasi</h2>
+    <p class="rg-count"><span data-draw="nTampil">—</span> regulasi sesuai filter, terbaru di atas, paling banyak 300 baris ditampilkan. Klik judul untuk membuka halaman resminya, atau "Ringkasan" untuk membaca ringkasan resminya.</p>
+    <div class="rg-tablewrap">
+      <table class="rg-table" data-source="regulasi" data-row-key="url">
+        <thead><tr>
+          <th data-field="lembaga">Lembaga</th>
+          <th data-field="nomor">Nomor</th>
+          <th data-field="judul">Judul</th>
+          <th data-field="jenis">Jenis</th>
+          <th data-field="sektor">Sektor / kategori</th>
+          <th data-field="status">Status</th>
+          <th data-field="tanggal">Tanggal</th>
+        </tr></thead>
+        <tbody data-draw="tabel"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="nx-sec nx-notes nx-glass" id="catatan">
+    <summary>Catatan tentang data</summary>
+    <h3 class="nx-h3">Sumber dan pembaruan terakhir</h3>
+    <div class="rg-tablewrap" style="max-height:none"><table class="rg-table nx-src"><thead><tr><th>Lembaga</th><th>Jumlah</th><th>Terakhir berhasil</th><th>Keterangan</th></tr></thead><tbody data-draw="sumber"></tbody></table></div>
+<p>Data ditarik otomatis oleh robot di GitHub Actions: setiap jam untuk halaman terbaru tiap sumber, dan setiap Minggu untuk penarikan penuh (termasuk pengecekan ulang status BI). Kalau satu situs sedang gagal diakses, data terakhirnya tetap ditampilkan dan keterangannya muncul di tabel di atas.</p><p>Status BI diambil dari situs BI, status PPATK dari JDIH PPATK. DSN-MUI, Bappebti, KNEKS, dan AAOIFI tidak mencantumkan status, jadi ditulis "Tidak tercantum". Standar AAOIFI berbayar, sehingga hanya judulnya yang dicatat.</p>
+    <p>Status BI diambil langsung dari halaman tiap peraturan di situs BI. Situs OJK tidak mencantumkan status, jadi status OJK disimpulkan dari regulasi OJK lain dalam data ini. Sebuah regulasi ditandai Dicabut jika ada regulasi lain yang menyatakannya dicabut atau tidak berlaku, ditandai Dicabut sebagian jika yang dicabut hanya pasal tertentu, dan ditandai Diubah jika ada regulasi berjudul "Perubahan atas" regulasi itu. "Tidak ada catatan pencabutan" berarti tidak ditemukan pencabutan di data ini, bukan kepastian masih berlaku, karena kebanyakan regulasi OJK lama tidak punya abstrak di halaman web.</p>
+    <p>Ringkasan adalah potongan awal ringkasan resmi BI atau abstrak resmi OJK. Banyak regulasi OJK sebelum sekitar 2021 tidak punya abstrak di halaman web (hanya di PDF), jadi ringkasannya kosong. Tahun mengikuti tahun pada nomor regulasi, atau tanggal terbit untuk BI. Situs OJK juga memuat arsip lama (Bapepam, PBI, SEBI) yang ditampilkan apa adanya. Sektor OJK mengikuti label situs OJK, termasuk beberapa label yang tampak keliru.</p>
+  </details>
+</div>
+
+<script>
+window.rgState = {lembaga:'', tahun:'', sektor:'', jenis:'', status:'', q:''};
+const rows = () => { const d = dash.data('regulasi'); return d.status === 'ok' ? d.data : []; };
+window.rgFiltered = () => {
+  const s = window.rgState, q = s.q.trim().toLowerCase();
+  return rows().filter(r => (!s.lembaga || r.lembaga === s.lembaga) && (!s.tahun || r.tahun === s.tahun) && (!s.sektor || r.sektor === s.sektor) && (!s.jenis || r.jenis === s.jenis) && (!s.status || r.status === s.status) && (!q || (r.judul + ' ' + r.nomor + ' ' + (r.ringkasan || '')).toLowerCase().includes(q)));
+};
+window.rgRedraw = () => { dash.draw('chart'); dash.draw('chartTahun'); dash.draw('tabel'); dash.draw('nTampil'); };
+
+const LEM = ['OJK', 'BI', 'DSN-MUI', 'Bappebti', 'PPATK', 'KNEKS', 'AAOIFI'];
+const NAMA = {OJK: 'OJK', BI: 'Bank Indonesia', 'DSN-MUI': 'DSN-MUI', Bappebti: 'Bappebti', PPATK: 'PPATK', KNEKS: 'KNEKS', AAOIFI: 'AAOIFI'};
+const COL = {OJK: '#0a2a6b', BI: '#0064ff', 'DSN-MUI': '#00a3c4', Bappebti: '#e0a100', PPATK: '#7c4dff', KNEKS: '#ff7a59', AAOIFI: '#8fa3c7'};
+const THIS_YEAR = String(new Date().getFullYear());
+dash.calc('per_lembaga', {
+  title: 'Jumlah regulasi per lembaga',
+  description: 'Jumlah baris per lembaga, total semua, dan jumlah yang berstatus Tidak Berlaku atau Dicabut (tidak termasuk Dicabut sebagian).',
+  inputs: ['regulasi'],
+  fn: (regulasi) => {
+    const n = (l) => regulasi.filter(r => r.lembaga === l).length;
+    const tidak = regulasi.filter(r => r.status === 'Tidak Berlaku' || r.status === 'Dicabut').length;
+    return [{lembaga: 'Semua', jumlah: regulasi.length}, ...LEM.map(l => ({lembaga: l, jumlah: n(l)})), {lembaga: 'Tidak berlaku', jumlah: tidak}, {lembaga: 'Tahun ini', jumlah: regulasi.filter(r => r.tahun === THIS_YEAR).length}];
+  }
+});
+dash.calc('per_status', {
+  title: 'Jumlah regulasi per kelompok status',
+  description: 'Status dikelompokkan: Berlaku; Tidak Berlaku atau Dicabut; Diubah atau Dicabut sebagian; dan Tidak ada catatan pencabutan atau Tidak diketahui.',
+  inputs: ['regulasi'],
+  fn: (regulasi) => {
+    const g = (st) => (st === 'Berlaku') ? 'Berlaku' : (st === 'Tidak Berlaku' || st === 'Dicabut') ? 'Tidak berlaku' : (st === 'Diubah' || st === 'Dicabut sebagian') ? 'Diubah' : 'Belum ada catatan';
+    const m = d3.rollup(regulasi, v => v.length, r => g(r.status));
+    return ['Berlaku', 'Tidak berlaku', 'Diubah', 'Belum ada catatan'].map(kelompok => ({kelompok, jumlah: m.get(kelompok) || 0}));
+  }
+});
+dash.calc('per_lembaga_tahun', {
+  title: 'Jumlah regulasi per lembaga dan tahun',
+  description: 'Jumlah baris per lembaga dan tahun nomor regulasi.',
+  inputs: ['regulasi'],
+  fn: (regulasi) => {
+    const m = d3.rollup(regulasi, v => v.length, r => r.lembaga, r => r.tahun);
+    const out = [];
+    for (const [lembaga, byYear] of m) for (const [tahun, jumlah] of byYear) out.push({lembaga, tahun, jumlah});
+    return out;
+  }
+});
+
+const val = (id, where) => { const c = dash.data(id); if (c.status !== 'ok' || !c.data) return null; const r = c.data.find(where); return r ? r.jumlah : 0; };
+const num = (el, v) => { el.classList.remove('dash-skeleton'); el.textContent = v == null ? '—' : d3.format(',')(v).replace(/,/g, '.'); };
+const dl = (name, id, where) => dash.draw(name, el => { const s = dash.data(id).status; if (s !== 'loading') el.classList.remove('dash-skeleton'); num(el, val(id, where)); });
+dl('totalSemua', 'per_lembaga', r => r.lembaga === 'Semua');
+dl('tTotal', 'per_lembaga', r => r.lembaga === 'Semua');
+for (const l of LEM) { dl('t_' + l, 'per_lembaga', r => r.lembaga === l); dash.draw('sw_' + l, el => { el.style.background = COL[l]; }); }
+dl('tahunIni', 'per_lembaga', r => r.lembaga === 'Tahun ini');
+dash.draw('thnLabel', el => { el.textContent = THIS_YEAR; });
+dl('tTidak', 'per_lembaga', r => r.lembaga === 'Tidak berlaku');
+dl('nTidak', 'per_lembaga', r => r.lembaga === 'Tidak berlaku');
+const fmtWaktu = (iso) => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta'}) + ' WIB'; };
+dash.draw('updated', el => { const m = dash.data('meta'); el.textContent = m.status === 'ok' ? fmtWaktu(m.data.diperbarui) : '—'; });
+dash.draw('legend', el => { el.replaceChildren(...LEM.filter(l => rows().some(r => r.lembaga === l)).map(l => { const s = document.createElement('span'); const w = document.createElement('span'); w.className = 'rg-sw'; w.style.background = COL[l]; s.append(w, NAMA[l]); return s; })); });
+dash.draw('sumber', tb => {
+  const m = dash.data('meta'); tb.replaceChildren();
+  if (m.status !== 'ok') return;
+  for (const l of LEM) {
+    const i = m.data.sumber?.[l] || {}; const tr = tb.insertRow();
+    tr.insertCell().textContent = NAMA[l];
+    tr.insertCell().textContent = String(i.jumlah ?? 0);
+    tr.insertCell().textContent = fmtWaktu(i.terakhir_berhasil);
+    const c = tr.insertCell(); c.textContent = i.galat ? 'Gagal terakhir: ' + i.galat : (i.terakhir_berhasil ? 'OK' : 'Belum pernah ditarik');
+    if (i.galat) c.className = 'err';
+  }
+});
+const sval = (k) => val('per_status', r => r.kelompok === k);
+for (const [n, k] of [['sBerlaku', 'Berlaku'], ['sTidak', 'Tidak berlaku'], ['sUbah', 'Diubah'], ['sNa', 'Belum ada catatan']]) dash.draw(n, el => num(el, sval(k)));
+dash.draw('donut', el => {
+  const c = dash.data('per_status');
+  el.replaceChildren();
+  if (c.status !== 'ok' || !c.data) { el.textContent = c.status === 'error' ? 'Gagal dimuat.' : ''; return; }
+  const colors = {'Berlaku': '#12a37f', 'Tidak berlaku': '#e5484d', 'Diubah': '#f5a524', 'Belum ada catatan': '#a7b4cc'};
+  const W = el.clientWidth || 200, H = el.clientHeight || 120, R = Math.min(W, H) / 2;
+  const total = d3.sum(c.data, d => d.jumlah);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Donat sebaran status regulasi');
+  const g = svg.append('g').attr('transform', `translate(${W / 2},${H / 2})`);
+  const arcs = d3.pie().sort(null).value(d => d.jumlah).padAngle(0.02)(c.data);
+  const tip = d3.select(el).append('div').attr('class', 'rg-tip').style('display', 'none');
+  g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R * 0.66).outerRadius(R).cornerRadius(3)).style('fill', d => colors[d.data.kelompok])
+    .on('pointermove', (ev, d) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).text(`${d.data.kelompok}: ${d.data.jumlah} (${Math.round(d.data.jumlah / total * 100)}%)`).style('left', Math.max(0, Math.min(mx - 60, W - 180)) + 'px').style('top', (my - 34) + 'px'); })
+    .on('pointerleave', () => tip.style('display', 'none'));
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').style('font-family', 'NxSerif, var(--font-anthropic-serif)').style('font-size', Math.round(R * 0.38) + 'px').style('fill', '#0b1f4d').text(d3.format(',')(total).replace(/,/g, '.'));
+});
+
+const mkSelect = (name, key, allLabel, depends) => dash.draw(name, sel => {
+  const vals = [...new Set(rows().filter(r => !depends || !window.rgState.lembaga || r.lembaga === window.rgState.lembaga).map(r => r[key]))].sort();
+  sel.replaceChildren(new Option(allLabel, ''), ...vals.map(v => new Option(v, v)));
+  sel.value = vals.includes(window.rgState[key]) ? window.rgState[key] : '';
+  sel.onchange = () => { window.rgState[key] = sel.value; if (key === 'lembaga') { dash.draw('fSektor'); dash.draw('fJenis'); dash.draw('fStatus'); } window.rgRedraw(); };
+});
+mkSelect('fLembaga', 'lembaga', 'Semua lembaga');
+mkSelect('fTahun', 'tahun', 'Semua tahun');
+mkSelect('fSektor', 'sektor', 'Semua sektor/kategori', true);
+mkSelect('fJenis', 'jenis', 'Semua jenis', true);
+mkSelect('fStatus', 'status', 'Semua status', true);
+for (const inp of document.querySelectorAll('#cari')) inp.addEventListener('input', () => { window.rgState.q = inp.value; window.rgRedraw(); });
+
+dash.draw('nTampil', el => { el.textContent = dash.data('regulasi').status === 'ok' ? String(window.rgFiltered().length) : '—'; });
+
+dash.draw('chart', el => {
+  const d = dash.data('regulasi');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Data gagal dimuat.' : '—'; return; }
+  const data = window.rgFiltered();
+  const keys = LEM;
+  const groups = d3.rollups(data, v => Object.fromEntries(LEM.map(l => [l, v.filter(r => r.lembaga === l).length])), r => r.sektor || '(tanpa label)')
+    .map(([sektor, c]) => ({sektor, ...c, total: d3.sum(LEM, l => c[l])})).sort((a, b) => b.total - a.total);
+  if (groups.length > 10) { const rest = groups.splice(9); groups.push({sektor: `Lainnya (${rest.length} label)`, ...Object.fromEntries(LEM.map(l => [l, d3.sum(rest, g => g[l])])), total: d3.sum(rest, g => g.total)}); }
+  const short = (t) => t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan').replace(/\s+uang\s+rupiah/i, ' Uang Rupiah').length > 26 ? t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan').slice(0, 25) + '…' : t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan');
+  el.replaceChildren();
+  if (!groups.length) { el.textContent = 'Tidak ada regulasi yang cocok dengan filter.'; return; }
+  const W = el.clientWidth || 600, bh = 22, gap = 8;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Batang horizontal jumlah regulasi per sektor atau kategori, dibagi per lembaga');
+  const probe = svg.append('g');
+  const lw = Math.min(W * 0.45, d3.max(groups, g => { const t = probe.append('text').text(short(g.sektor)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 10);
+  probe.remove();
+  const H = groups.length * (bh + gap) + 24;
+  svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, d3.max(groups, g => g.total)]).range([lw, W - 36]);
+  const tip = d3.select(el).append('div').attr('class', 'rg-tip').style('display', 'none');
+  groups.forEach((g, i) => {
+    const y = i * (bh + gap);
+    const lab = svg.append('text').attr('x', lw - 8).attr('y', y + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(short(g.sektor)).append('title').text(g.sektor);
+    let x0 = lw;
+    keys.forEach((k, ki) => {
+      if (!g[k]) return;
+      const w = x(g[k]) - lw;
+      svg.append('rect').attr('x', x0).attr('y', y).attr('width', Math.max(1, w)).attr('height', bh).attr('rx', 2).style('fill', COL[k])
+        .on('pointermove', (ev) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).text(`${g.sektor} · ${NAMA[k]}: ${g[k]} regulasi`).style('left', Math.min(mx + 10, W - 200) + 'px').style('top', (my - 30) + 'px'); })
+        .on('pointerleave', () => tip.style('display', 'none'));
+      x0 += w;
+    });
+    svg.append('text').attr('x', x0 + 6).attr('y', y + bh / 2).attr('dy', '0.35em').text(g.total);
+  });
+});
+
+dash.draw('chartTahun', el => {
+  const d = dash.data('regulasi');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Data gagal dimuat.' : '—'; return; }
+  const data = window.rgFiltered().filter(r => +r.tahun >= 2013);
+  el.replaceChildren();
+  if (!data.length) { el.textContent = 'Tidak ada regulasi yang cocok dengan filter.'; return; }
+  const years = d3.range(2013, +THIS_YEAR + 1).map(String);
+  const by = d3.rollup(data, v => v.length, r => r.tahun, r => r.lembaga);
+  const W = el.clientWidth || 600, H = W > 480 ? 290 : 220, m = {t: 16, r: 8, b: 24, l: 32};
+  const x = d3.scaleBand().domain(years).range([m.l, W - m.r]).padding(0.2);
+  const tot = y => d3.sum(LEM, l => by.get(y)?.get(l) || 0);
+  const yS = d3.scaleLinear().domain([0, d3.max(years, tot) || 1]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Batang bertumpuk jumlah regulasi per lembaga per tahun nomor, sejak 2013');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(years.filter((y, i) => W > 480 || i % 2 === 0)).tickFormat(y => W > 480 ? y : "'" + y.slice(2)).tickSizeOuter(0)).call(g => g.select('.domain').style('stroke', 'rgba(11,31,77,.25)')).call(g => g.selectAll('line').style('stroke', 'rgba(11,31,77,.25)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(4).tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke', 'rgba(11,31,77,.08)'));
+  const tip = d3.select(el).append('div').attr('class', 'rg-tip').style('display', 'none');
+  years.forEach(y => {
+    let y0 = 0;
+    LEM.forEach((k, ki) => {
+      const v = by.get(y)?.get(k) || 0; if (!v) return;
+      svg.append('rect').attr('x', x(y)).attr('width', x.bandwidth()).attr('y', yS(y0 + v)).attr('height', yS(y0) - yS(y0 + v)).style('fill', COL[k])
+        .on('pointermove', ev => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).text(`${y} · ${NAMA[k]}: ${v} regulasi (total ${tot(y)})`).style('left', Math.min(mx + 10, W - 230) + 'px').style('top', (my - 30) + 'px'); })
+        .on('pointerleave', () => tip.style('display', 'none'));
+      y0 += v;
+    });
+  });
+});
+
+dash.draw('tabel', tb => {
+  const d = dash.data('regulasi');
+  tb.replaceChildren();
+  if (d.status !== 'ok') { if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.className = 'rg-err'; td.textContent = 'Daftar gagal dimuat.'; } return; }
+  const data = window.rgFiltered().slice().sort((a, b) => (b.tahun || '').localeCompare(a.tahun || '') || (b.tanggal || '').localeCompare(a.tanggal || '')).slice(0, 300);
+  const BL = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const fmt = (d) => `${d.getUTCDate()} ${BL[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  for (const r of data) {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.url);
+    const c1 = tr.insertCell(); const b = document.createElement('span'); b.className = 'rg-badge'; b.style.background = COL[r.lembaga] || '#0a2a6b'; b.textContent = r.lembaga; c1.append(b);
+    const c2 = tr.insertCell(); c2.className = 'rg-no'; c2.textContent = r.nomor;
+    const c3 = tr.insertCell();
+    if (/^https?:\/\//.test(r.url)) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.judul; c3.append(a); } else c3.textContent = r.judul;
+    if (r.ringkasan) { const det = document.createElement('details'); const sm = document.createElement('summary'); sm.textContent = 'Ringkasan'; const p = document.createElement('p'); p.textContent = r.ringkasan; det.append(sm, p); c3.append(det); }
+    tr.insertCell().textContent = r.jenis;
+    tr.insertCell().textContent = r.sektor;
+    const cs = tr.insertCell(); const st = document.createElement('span'); st.className = 'rg-st ' + ({'Berlaku': 'ok', 'Tidak Berlaku': 'bad', 'Dicabut': 'bad', 'Dicabut sebagian': 'warn', 'Diubah': 'warn', 'Mengubah': 'warn'}[r.status] || ''); st.textContent = r.status; cs.append(st);
+    if (r.status_oleh) { const o = document.createElement('div'); o.className = 'rg-oleh'; o.textContent = 'oleh ' + r.status_oleh; cs.append(o); }
+    tr.insertCell().textContent = r.tanggal ? fmt(new Date(r.tanggal + 'T00:00:00Z')) : r.tahun;
+  }
+});
+</script>
+
+</div><script>dash.start()</script></body></html>

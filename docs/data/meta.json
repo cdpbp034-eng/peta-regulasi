@@ -1,0 +1,30 @@
+{
+ "diperbarui": "2026-12-16T03:38:00+00:00",
+ "mode": "seed",
+ "total": 1889,
+ "sumber": {
+  "OJK": {
+   "jumlah": 1158,
+   "terakhir_berhasil": "2026-12-16T03:38:00+00:00"
+  },
+  "BI": {
+   "jumlah": 731,
+   "terakhir_berhasil": "2026-12-16T03:38:00+00:00"
+  },
+  "DSN-MUI": {
+   "jumlah": 0
+  },
+  "Bappebti": {
+   "jumlah": 0
+  },
+  "PPATK": {
+   "jumlah": 0
+  },
+  "KNEKS": {
+   "jumlah": 0
+  },
+  "AAOIFI": {
+   "jumlah": 0
+  }
+ }
+}

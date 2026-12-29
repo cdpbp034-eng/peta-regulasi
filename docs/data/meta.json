@@ -1,30 +1,84 @@
 {
- "diperbarui": "2026-12-16T03:38:00+00:00",
- "mode": "seed",
- "total": 1889,
+ "diperbarui": "2026-12-29T04:05:17+00:00",
+ "mode": "full",
+ "total": 2293,
  "sumber": {
   "OJK": {
-   "jumlah": 1158,
-   "terakhir_berhasil": "2026-12-16T03:38:00+00:00"
+   "jumlah": 1165,
+   "terakhir_berhasil": "2026-12-29T04:01:37+00:00",
+   "baru": 7,
+   "galat": "",
+   "dicoba": "2026-12-29T04:01:37+00:00",
+   "log": [
+    "OJK tahun 2018: 58 baris dibaca",
+    "OJK tahun 2017: 60 baris dibaca",
+    "OJK tahun 2016: 30 baris dibaca",
+    "OJK tahun 2015: 90 baris dibaca",
+    "OJK tahun 2014: 67 baris dibaca",
+    "OJK tahun 2013: 68 baris dibaca"
+   ]
   },
   "BI": {
    "jumlah": 731,
-   "terakhir_berhasil": "2026-12-16T03:38:00+00:00"
+   "terakhir_berhasil": "2026-12-29T04:01:38+00:00",
+   "baru": 0,
+   "galat": "",
+   "dicoba": "2026-12-29T04:01:38+00:00",
+   "log": [
+    "BI: 0 baris daftar dibaca"
+   ]
   },
   "DSN-MUI": {
-   "jumlah": 0
+   "jumlah": 0,
+   "terakhir_berhasil": "2026-12-29T04:01:40+00:00",
+   "baru": 0,
+   "galat": "",
+   "dicoba": "2026-12-29T04:01:40+00:00",
+   "log": [
+    "DSN-MUI: 0 fatwa baru"
+   ]
   },
   "Bappebti": {
-   "jumlah": 0
+   "jumlah": 263,
+   "terakhir_berhasil": "2026-12-29T04:04:28+00:00",
+   "baru": 263,
+   "galat": "",
+   "dicoba": "2026-12-29T04:04:28+00:00",
+   "log": [
+    "Bappebti: 263 peraturan baru"
+   ]
   },
   "PPATK": {
-   "jumlah": 0
+   "jumlah": 94,
+   "terakhir_berhasil": "2026-12-29T04:04:37+00:00",
+   "baru": 94,
+   "galat": "",
+   "dicoba": "2026-12-29T04:04:37+00:00",
+   "log": [
+    "PPATK: 94 dokumen baru"
+   ]
   },
   "KNEKS": {
-   "jumlah": 0
+   "jumlah": 0,
+   "galat": "RuntimeError: GET https://cms.kneks.go.id/files gagal: 403 Client Error: Forbidden for url: https://cms.kneks.go.id/files",
+   "dicoba": "2026-12-29T04:05:09+00:00",
+   "log": [
+    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 62, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/kneks.py\", line 26, in fetch\n    data = http.get(\"https://cms.kneks.go.id/files\").json()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/common.py\", line 64, in get\n    return self._go(\"GET\", url, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://cms.kneks.go.id/files gagal: 403 Client Error: Forbidden for url: https://cms.kneks.go.id/files\n"
+   ]
   },
   "AAOIFI": {
-   "jumlah": 0
+   "jumlah": 40,
+   "terakhir_berhasil": "2026-12-29T04:05:17+00:00",
+   "baru": 40,
+   "galat": "",
+   "dicoba": "2026-12-29T04:05:17+00:00",
+   "log": [
+    "AAOIFI Accounting Standards: 39 judul",
+    "AAOIFI Shari'ah Standards: 0 judul",
+    "AAOIFI Governance Standards: 0 judul",
+    "AAOIFI Code of Ethics: 1 judul",
+    "AAOIFI Auditing Standards: 0 judul"
+   ]
   }
  }
 }

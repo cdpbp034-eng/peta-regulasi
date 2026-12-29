@@ -27,7 +27,12 @@ def parse_list(soup):
 def fetch(http, known, mode, log):
     out = []
     for n in range(1, (3 if mode == "quick" else 60) + 1):
-        page = parse_list(http.soup(LIST if n == 1 else f"{LIST}page/{n}/"))
+        try:
+            page = parse_list(http.soup(LIST if n == 1 else f"{LIST}page/{n}/"))
+        except RuntimeError:
+            if n == 1:
+                raise
+            break  # past the last page the site answers 404
         if not page:
             break
         out += [r for r in page if r["url"] not in known]

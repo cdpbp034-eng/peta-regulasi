@@ -7,7 +7,7 @@ $src = "LPS,BAZNAS,BWI,BPJPH,Kemenag,Kemenkeu,IFSB,KNEKS"
 $stamp = "lokal\.full-terakhir"
 $mode = "quick"
 if (!(Test-Path $stamp) -or ((Get-Date) - (Get-Item $stamp).LastWriteTime).TotalDays -ge 7) { $mode = "full" }
-if (!(Test-Path ".venv")) { py -3 -m venv .venv; .venv\Scripts\python -m pip install -q -r requirements.txt }
+if (!(Test-Path ".venv")) { py -3 -m venv .venv; .venv\Scripts\python -m pip install -q requests beautifulsoup4 lxml  # tanpa versi kunci: Python lokal bisa lebih baru dari server }
 $ok = $false
 for ($i = 1; $i -le 3 -and -not $ok; $i++) {
     # Mulai dari versi terbaru di GitHub agar tidak bentrok dengan robot per jam di server.

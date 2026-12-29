@@ -1,10 +1,10 @@
 {
  "diperbarui": "2026-12-29T11:05:46+00:00",
  "mode": "quick",
- "total": 6156,
+ "total": 6141,
  "sumber": {
   "OJK": {
-   "jumlah": 1178,
+   "jumlah": 1169,
    "terakhir_berhasil": "2026-12-29T11:05:04+00:00",
    "baru": 0,
    "galat": "",
@@ -34,7 +34,7 @@
    ]
   },
   "Bappebti": {
-   "jumlah": 263,
+   "jumlah": 257,
    "terakhir_berhasil": "2026-12-29T11:05:37+00:00",
    "baru": 0,
    "galat": "",

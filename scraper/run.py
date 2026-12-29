@@ -8,6 +8,7 @@ A source that fails keeps its previous rows; its error is written to meta.json f
 import datetime
 import json
 import pathlib
+import re
 import sys
 import traceback
 import types
@@ -45,6 +46,18 @@ def merge(old, new):
     return out
 
 
+def dedupe(rows):
+    """Source sites sometimes publish one regulation on two pages: same issuer, number and title. Keep the fullest row."""
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())[:60]
+    best = {}
+    for r in rows:
+        k = (r["lembaga"], norm(r["nomor"]), norm(r["judul"])) if re.search(r"\d", r["nomor"]) else ("url", r["url"])
+        score = sum(bool(r[c]) for c in COLS) + len(r["ringkasan"]) / 1e4
+        if k not in best or score > best[k][0]:
+            best[k] = (score, r)
+    return [r for _, r in best.values()]
+
+
 def main(mode="quick", only=None):
     rows = load(DATA, [])
     meta = load(META, {"sumber": {}})
@@ -71,7 +84,7 @@ def main(mode="quick", only=None):
         info["dicoba"] = now()
         info["log"] = logs[-6:]
         print(f"[{name}]", *logs, info.get("galat") or "ok", sep="\n  ")
-    rows = [{c: r.get(c, "") for c in COLS} for r in by_url.values()]
+    rows = dedupe([{c: r.get(c, "") for c in COLS} for r in by_url.values()])
     status_ojk.apply(rows)
     rows.sort(key=lambda r: (r["tahun"] or "", r["tanggal"] or ""), reverse=True)
     for name in SOURCES:
@@ -91,6 +104,7 @@ def graft(ours_dir, names):
     for n in names:
         if n in mine_meta["sumber"]:
             meta["sumber"][n] = mine_meta["sumber"][n]
+    rows = dedupe(rows)
     rows.sort(key=lambda r: (r["tahun"] or "", r["tanggal"] or ""), reverse=True)
     meta.update(total=len(rows), diperbarui=now())
     DATA.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), "utf-8")

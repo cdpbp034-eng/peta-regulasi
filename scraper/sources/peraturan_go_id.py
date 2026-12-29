@@ -55,7 +55,8 @@ def parse_detail(html):
     t = ws(BeautifulSoup(html, "lxml").get_text(" "))
     st = re.search(r"Status\s*(Berlaku|Tidak Berlaku|Dicabut)", t)
     tgl = re.search(r"Tanggal Pengundangan\s*(\d{1,2} \w+ \d{4})", t) or re.search(r"Ditetapkan Tanggal\s*(\d{1,2} \w+ \d{4})", t)
-    return dict(status=st.group(1) if st else "", tanggal=tanggal_id(tgl.group(1)) if tgl else "")
+    tanggal = tanggal_id(tgl.group(1)) if tgl else ""
+    return dict(status=st.group(1) if st else "", tanggal="" if tanggal.startswith("1970") else tanggal)  # site shows 1 Jan 1970 for unknown dates
 
 
 def to_record(name, row, det):

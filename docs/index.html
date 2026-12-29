@@ -10,6 +10,11 @@
 .nx-lc .nm{font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}.nx-lc .nm i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .nx-lc b{font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:28px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .nx-lc .ds{font-size:11px;color:var(--muted)}
+.rg-legend>span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.rg-table th[data-field]{cursor:pointer;user-select:none;white-space:nowrap}
+.rg-table th[data-field]:hover{color:var(--ink)}
+.rg-table th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
+.rg-table th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
 </style>
 <script src="assets/d3.min.js"></script>
 <script src="assets/dash.js"></script>
@@ -36,7 +41,7 @@
 .nx-card .cap{margin:0 0 10px;font-size:12px;color:var(--muted)}
 .rg-chartbox{position:relative;min-height:220px}
 .rg-chartbox text{fill:#4b5b7e;font-size:11px}
-.rg-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.rg-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-bottom:8px}
 .rg-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .rg-tip{position:absolute;pointer-events:none;background:rgba(10,30,80,.94);color:#fff;border-radius:10px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:5}
 .rg-tablewrap{overflow:auto;max-height:620px;border-radius:14px}
@@ -114,6 +119,11 @@
 .nx-lc .nm{font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}.nx-lc .nm i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .nx-lc b{font-family:NxSerif,var(--font-anthropic-serif);font-weight:400;font-size:28px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .nx-lc .ds{font-size:11px;color:var(--muted)}
+.rg-legend>span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.rg-table th[data-field]{cursor:pointer;user-select:none;white-space:nowrap}
+.rg-table th[data-field]:hover{color:var(--ink)}
+.rg-table th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
+.rg-table th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
 </style>
 <div class="nx">
   <section class="nx-photo" id="judul">
@@ -155,7 +165,7 @@
     <label class="nx-bar nx-glass"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input type="search" id="cari" placeholder="Cari judul, nomor, atau isi ringkasan" aria-label="Cari regulasi"><a href="#grafik-tahun">Grafik</a><a href="#daftar">Daftar</a></label>
   </section>
 
-  <section class="nx-sec nx-lem" id="per-lembaga" aria-label="Jumlah per lembaga, klik untuk menyaring"><button type="button" class="nx-lc nx-glass" data-lem="OJK" id="lem-OJK"><span class="nm"><i data-draw="sw_OJK"></i>OJK</span><b class="dash-skeleton" data-draw="t_OJK">—</b><span class="ds">Jasa keuangan</span></button><button type="button" class="nx-lc nx-glass" data-lem="BI" id="lem-BI"><span class="nm"><i data-draw="sw_BI"></i>Bank Indonesia</span><b class="dash-skeleton" data-draw="t_BI">—</b><span class="ds">Moneter & sistem pembayaran</span></button><button type="button" class="nx-lc nx-glass" data-lem="LPS" id="lem-LPS"><span class="nm"><i data-draw="sw_LPS"></i>LPS</span><b class="dash-skeleton" data-draw="t_LPS">—</b><span class="ds">Penjaminan simpanan</span></button><button type="button" class="nx-lc nx-glass" data-lem="Kemenkeu" id="lem-Kemenkeu"><span class="nm"><i data-draw="sw_Kemenkeu"></i>Kemenkeu</span><b class="dash-skeleton" data-draw="t_Kemenkeu">—</b><span class="ds">PMK sektor keuangan</span></button><button type="button" class="nx-lc nx-glass" data-lem="PPATK" id="lem-PPATK"><span class="nm"><i data-draw="sw_PPATK"></i>PPATK</span><b class="dash-skeleton" data-draw="t_PPATK">—</b><span class="ds">Anti pencucian uang</span></button><button type="button" class="nx-lc nx-glass" data-lem="Bappebti" id="lem-Bappebti"><span class="nm"><i data-draw="sw_Bappebti"></i>Bappebti</span><b class="dash-skeleton" data-draw="t_Bappebti">—</b><span class="ds">Perdagangan berjangka</span></button><button type="button" class="nx-lc nx-glass" data-lem="DSN-MUI" id="lem-DSN-MUI"><span class="nm"><i data-draw="sw_DSN-MUI"></i>DSN-MUI</span><b class="dash-skeleton" data-draw="t_DSN-MUI">—</b><span class="ds">Fatwa keuangan syariah</span></button><button type="button" class="nx-lc nx-glass" data-lem="BAZNAS" id="lem-BAZNAS"><span class="nm"><i data-draw="sw_BAZNAS"></i>BAZNAS</span><b class="dash-skeleton" data-draw="t_BAZNAS">—</b><span class="ds">Zakat</span></button><button type="button" class="nx-lc nx-glass" data-lem="BWI" id="lem-BWI"><span class="nm"><i data-draw="sw_BWI"></i>BWI</span><b class="dash-skeleton" data-draw="t_BWI">—</b><span class="ds">Wakaf</span></button><button type="button" class="nx-lc nx-glass" data-lem="Kemenag" id="lem-Kemenag"><span class="nm"><i data-draw="sw_Kemenag"></i>Kemenag</span><b class="dash-skeleton" data-draw="t_Kemenag">—</b><span class="ds">PMA zakat & wakaf</span></button><button type="button" class="nx-lc nx-glass" data-lem="BPJPH" id="lem-BPJPH"><span class="nm"><i data-draw="sw_BPJPH"></i>BPJPH</span><b class="dash-skeleton" data-draw="t_BPJPH">—</b><span class="ds">Jaminan produk halal</span></button><button type="button" class="nx-lc nx-glass" data-lem="KNEKS" id="lem-KNEKS"><span class="nm"><i data-draw="sw_KNEKS"></i>KNEKS</span><b class="dash-skeleton" data-draw="t_KNEKS">—</b><span class="ds">Ekonomi syariah</span></button><button type="button" class="nx-lc nx-glass" data-lem="AAOIFI" id="lem-AAOIFI"><span class="nm"><i data-draw="sw_AAOIFI"></i>AAOIFI</span><b class="dash-skeleton" data-draw="t_AAOIFI">—</b><span class="ds">Standar syariah internasional</span></button><button type="button" class="nx-lc nx-glass" data-lem="IFSB" id="lem-IFSB"><span class="nm"><i data-draw="sw_IFSB"></i>IFSB</span><b class="dash-skeleton" data-draw="t_IFSB">—</b><span class="ds">Standar prudensial syariah</span></button></section>
+  <section class="nx-sec nx-lem" id="per-lembaga" aria-label="Jumlah per lembaga, klik untuk menyaring"><button type="button" class="nx-lc nx-glass" data-lem="OJK" id="lem-OJK"><span class="nm"><i data-draw="sw_OJK"></i>OJK</span><b class="dash-skeleton" data-draw="t_OJK">—</b><span class="ds">Jasa keuangan</span></button><button type="button" class="nx-lc nx-glass" data-lem="BI" id="lem-BI"><span class="nm"><i data-draw="sw_BI"></i>Bank Indonesia</span><b class="dash-skeleton" data-draw="t_BI">—</b><span class="ds">Moneter & sistem pembayaran</span></button><button type="button" class="nx-lc nx-glass" data-lem="LPS" id="lem-LPS"><span class="nm"><i data-draw="sw_LPS"></i>LPS</span><b class="dash-skeleton" data-draw="t_LPS">—</b><span class="ds">Penjaminan simpanan</span></button><button type="button" class="nx-lc nx-glass" data-lem="Kemenkeu" id="lem-Kemenkeu"><span class="nm"><i data-draw="sw_Kemenkeu"></i>Kemenkeu</span><b class="dash-skeleton" data-draw="t_Kemenkeu">—</b><span class="ds">Peraturan Menteri Keuangan</span></button><button type="button" class="nx-lc nx-glass" data-lem="PPATK" id="lem-PPATK"><span class="nm"><i data-draw="sw_PPATK"></i>PPATK</span><b class="dash-skeleton" data-draw="t_PPATK">—</b><span class="ds">Anti pencucian uang</span></button><button type="button" class="nx-lc nx-glass" data-lem="Bappebti" id="lem-Bappebti"><span class="nm"><i data-draw="sw_Bappebti"></i>Bappebti</span><b class="dash-skeleton" data-draw="t_Bappebti">—</b><span class="ds">Perdagangan berjangka</span></button><button type="button" class="nx-lc nx-glass" data-lem="DSN-MUI" id="lem-DSN-MUI"><span class="nm"><i data-draw="sw_DSN-MUI"></i>DSN-MUI</span><b class="dash-skeleton" data-draw="t_DSN-MUI">—</b><span class="ds">Fatwa keuangan syariah</span></button><button type="button" class="nx-lc nx-glass" data-lem="BAZNAS" id="lem-BAZNAS"><span class="nm"><i data-draw="sw_BAZNAS"></i>BAZNAS</span><b class="dash-skeleton" data-draw="t_BAZNAS">—</b><span class="ds">Zakat</span></button><button type="button" class="nx-lc nx-glass" data-lem="BWI" id="lem-BWI"><span class="nm"><i data-draw="sw_BWI"></i>BWI</span><b class="dash-skeleton" data-draw="t_BWI">—</b><span class="ds">Wakaf</span></button><button type="button" class="nx-lc nx-glass" data-lem="Kemenag" id="lem-Kemenag"><span class="nm"><i data-draw="sw_Kemenag"></i>Kemenag</span><b class="dash-skeleton" data-draw="t_Kemenag">—</b><span class="ds">Peraturan Menteri Agama</span></button><button type="button" class="nx-lc nx-glass" data-lem="BPJPH" id="lem-BPJPH"><span class="nm"><i data-draw="sw_BPJPH"></i>BPJPH</span><b class="dash-skeleton" data-draw="t_BPJPH">—</b><span class="ds">Jaminan produk halal</span></button><button type="button" class="nx-lc nx-glass" data-lem="KNEKS" id="lem-KNEKS"><span class="nm"><i data-draw="sw_KNEKS"></i>KNEKS</span><b class="dash-skeleton" data-draw="t_KNEKS">—</b><span class="ds">Ekonomi syariah</span></button><button type="button" class="nx-lc nx-glass" data-lem="AAOIFI" id="lem-AAOIFI"><span class="nm"><i data-draw="sw_AAOIFI"></i>AAOIFI</span><b class="dash-skeleton" data-draw="t_AAOIFI">—</b><span class="ds">Standar syariah internasional</span></button><button type="button" class="nx-lc nx-glass" data-lem="IFSB" id="lem-IFSB"><span class="nm"><i data-draw="sw_IFSB"></i>IFSB</span><b class="dash-skeleton" data-draw="t_IFSB">—</b><span class="ds">Standar prudensial syariah</span></button></section>
 
   <section class="nx-sec nx-filters nx-glass" id="filter">
     <span class="lbl">Saring</span>
@@ -164,6 +174,13 @@
     <select class="dash-select" data-draw="fSektor" aria-label="Sektor atau kategori" data-source="regulasi"></select>
     <select class="dash-select" data-draw="fJenis" aria-label="Jenis regulasi" data-source="regulasi"></select>
     <select class="dash-select" data-draw="fStatus" aria-label="Status" data-source="regulasi"></select>
+    <span class="lbl">Urutkan</span>
+    <select class="dash-select" id="fSort" aria-label="Urutkan daftar">
+      <option value="tanggal:desc">Terbaru</option><option value="tanggal:asc">Terlama</option>
+      <option value="judul:asc">Judul A–Z</option><option value="judul:desc">Judul Z–A</option>
+      <option value="nomor:asc">Nomor A–Z</option><option value="lembaga:asc">Lembaga A–Z</option>
+      <option value="sektor:asc">Sektor A–Z</option><option value="status:asc">Status A–Z</option>
+    </select>
   </section>
 
   <div class="nx-sec nx-grid">
@@ -183,7 +200,7 @@
 
   <section class="nx-sec nx-card nx-glass" id="daftar">
     <h2>Daftar regulasi</h2>
-    <p class="rg-count"><span data-draw="nTampil">—</span> regulasi sesuai filter, terbaru di atas, paling banyak 300 baris ditampilkan. Klik judul untuk membuka halaman resminya, atau "Ringkasan" untuk membaca ringkasan resminya.</p>
+    <p class="rg-count"><span data-draw="nTampil">—</span> regulasi sesuai filter, paling banyak 300 baris pertama ditampilkan menurut urutan yang dipilih. Klik judul kolom untuk mengurutkan. Klik judul untuk membuka halaman resminya, atau "Ringkasan" untuk membaca ringkasan resminya.</p>
     <div class="rg-tablewrap">
       <table class="rg-table" data-source="regulasi" data-row-key="url">
         <thead><tr>
@@ -193,7 +210,7 @@
           <th data-field="jenis">Jenis</th>
           <th data-field="sektor">Sektor / kategori</th>
           <th data-field="status">Status</th>
-          <th data-field="tanggal">Tanggal</th>
+          <th data-field="tanggal" aria-sort="descending">Tanggal</th>
         </tr></thead>
         <tbody data-draw="tabel"></tbody>
       </table>
@@ -211,7 +228,18 @@
 </div>
 
 <script>
-window.rgState = {lembaga:'', tahun:'', sektor:'', jenis:'', status:'', q:''};
+window.rgState = {lembaga:'', tahun:'', sektor:'', jenis:'', status:'', q:'', sort:'tanggal:desc'};
+const rgSetSort = (v) => {
+  window.rgState.sort = v; const [f, dir] = v.split(':'); const sel = document.getElementById('fSort');
+  if (sel) sel.value = [...sel.options].some(o => o.value === v) ? v : '';
+  for (const th of document.querySelectorAll('.rg-table th[data-field]')) th.setAttribute('aria-sort', th.dataset.field === f ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+  dash.draw('tabel');
+};
+document.getElementById('fSort').onchange = (e) => rgSetSort(e.target.value);
+for (const th of document.querySelectorAll('.rg-table th[data-field]')) th.addEventListener('click', () => {
+  const [f, dir] = window.rgState.sort.split(':');
+  rgSetSort(th.dataset.field + ':' + (f === th.dataset.field && dir === 'asc' ? 'desc' : f === th.dataset.field ? 'asc' : (th.dataset.field === 'tanggal' ? 'desc' : 'asc')));
+});
 const rows = () => { const d = dash.data('regulasi'); return d.status === 'ok' ? d.data : []; };
 window.rgFiltered = () => {
   const s = window.rgState, q = s.q.trim().toLowerCase();
@@ -328,13 +356,13 @@ dash.draw('chart', el => {
   const groups = d3.rollups(data, v => Object.fromEntries(LEM.map(l => [l, v.filter(r => r.lembaga === l).length])), r => r.sektor || '(tanpa label)')
     .map(([sektor, c]) => ({sektor, ...c, total: d3.sum(LEM, l => c[l])})).sort((a, b) => b.total - a.total);
   if (groups.length > 10) { const rest = groups.splice(9); groups.push({sektor: `Lainnya (${rest.length} label)`, ...Object.fromEntries(LEM.map(l => [l, d3.sum(rest, g => g[l])])), total: d3.sum(rest, g => g.total)}); }
-  const short = (t) => t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan').replace(/\s+uang\s+rupiah/i, ' Uang Rupiah').length > 26 ? t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan').slice(0, 25) + '…' : t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan');
+  const NCH = (el.clientWidth || 600) < 520 ? 15 : 26; const short = (t) => { t = t.replace('Sistem Pembayaran dan Pengelolaan', 'SP dan Pengelolaan'); return t.length > NCH ? t.slice(0, NCH - 1) + '…' : t; };
   el.replaceChildren();
   if (!groups.length) { el.textContent = 'Tidak ada regulasi yang cocok dengan filter.'; return; }
   const W = el.clientWidth || 600, bh = 22, gap = 8;
   const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Batang horizontal jumlah regulasi per sektor atau kategori, dibagi per lembaga');
   const probe = svg.append('g');
-  const lw = Math.min(W * 0.45, d3.max(groups, g => { const t = probe.append('text').text(short(g.sektor)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 10);
+  const lw = Math.min(W * 0.45, d3.max(groups, g => { const t = probe.append('text').text(short(g.sektor)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 16);
   probe.remove();
   const H = groups.length * (bh + gap) + 24;
   svg.attr('height', H);
@@ -388,7 +416,10 @@ dash.draw('tabel', tb => {
   const d = dash.data('regulasi');
   tb.replaceChildren();
   if (d.status !== 'ok') { if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.className = 'rg-err'; td.textContent = 'Daftar gagal dimuat.'; } return; }
-  const data = window.rgFiltered().slice().sort((a, b) => (b.tahun || '').localeCompare(a.tahun || '') || (b.tanggal || '').localeCompare(a.tanggal || '')).slice(0, 300);
+  const [sf, sd] = window.rgState.sort.split(':'); const sgn = sd === 'asc' ? 1 : -1;
+  // tanggal falls back to tahun; numeric-aware compare so "POJK 2" sorts before "POJK 10"; empty values always last
+  const key = (r) => sf === 'tanggal' ? (r.tanggal || r.tahun || '') : (r[sf] || '').replace(/^[^\p{L}\p{N}]+/u, '');
+  const data = window.rgFiltered().slice().sort((a, b) => { const x = key(a), y = key(b); if (!x || !y) return (!x) - (!y); return sgn * x.localeCompare(y, 'id', {numeric: true, sensitivity: 'base'}); }).slice(0, 300);
   const BL = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   const fmt = (d) => `${d.getUTCDate()} ${BL[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   for (const r of data) {

@@ -26,7 +26,8 @@ def parse_page(soup, jenis):
         code = f"{m.group(1).upper()}-{m.group(2)}" if m else ""
         if not title:
             title = ws(re.sub(r"[-_]+", " ", re.sub(r"\.pdf$", "", fname, flags=re.I)))
-        yr = re.search(r"/uploads/(\d{4})/", a["href"])
+        # shortcut: upload year stands in for the issue year, except the October 2023 site-wide re-upload
+        yr = re.search(r"\b((?:19|20)\d{2})\b", fname) or re.search(r"/uploads/(20(?!23/10)\d{2})/(?!.*\b20\d{2}\b)", a["href"])
         out.append(record(lembaga="IFSB", nomor=code, judul=title, jenis=jenis, sektor="Standar Prudensial Keuangan Syariah",
                           tahun=yr.group(1) if yr else "", status="Tidak tercantum",
                           sumber_status="Situs IFSB tidak mencantumkan status", url=a["href"], pdf=a["href"]))

@@ -282,7 +282,7 @@ dash.draw('sumber', tb => {
     tr.insertCell().textContent = NAMA[l];
     tr.insertCell().textContent = String(i.jumlah ?? 0);
     tr.insertCell().textContent = fmtWaktu(i.terakhir_berhasil);
-    const c = tr.insertCell(); c.textContent = i.galat ? 'Gagal terakhir: ' + i.galat : (i.terakhir_berhasil ? 'OK' : 'Belum pernah ditarik');
+    const c = tr.insertCell(); c.textContent = (i.galat ? 'Gagal terakhir: ' + i.galat : (i.terakhir_berhasil ? 'OK' : 'Belum pernah ditarik')) + (i.catatan ? ' · ' + i.catatan : '');
     if (i.galat) c.className = 'err';
   }
 });

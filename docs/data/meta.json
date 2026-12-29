@@ -1,7 +1,7 @@
 {
- "diperbarui": "2026-12-29T08:01:40+00:00",
+ "diperbarui": "2026-12-29T08:07:01+00:00",
  "mode": "quick",
- "total": 2471,
+ "total": 2618,
  "sumber": {
   "OJK": {
    "jumlah": 1178,
@@ -75,7 +75,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakarsa_id%5D=58&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa6520d1220>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 35,
+   "baru": 35,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "BAZNAS": {
    "galat": "RuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakars",
@@ -83,7 +86,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakarsa_id%5D=149&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa6520d0620>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 17,
+   "baru": 17,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "BWI": {
    "galat": "RuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakars",
@@ -91,7 +97,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakarsa_id%5D=20&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa651d45e80>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 6,
+   "baru": 6,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "BPJPH": {
    "galat": "RuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakars",
@@ -99,7 +108,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=&PeraturanSearch%5Bpemrakarsa_id%5D=186&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa6520d0d40>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 20,
+   "baru": 20,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "Kemenag": {
    "galat": "RuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=zakat&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=12&PeraturanSearch%5Bpe",
@@ -107,7 +119,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=zakat&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=12&PeraturanSearch%5Bpemrakarsa_id%5D=24&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa651d477d0>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 17,
+   "baru": 17,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "Kemenkeu": {
    "galat": "RuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=syariah&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=12&PeraturanSearch%5B",
@@ -115,7 +130,10 @@
    "log": [
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 105, in fetch\n    rows = _rows(http, cfg, st, 100)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/peraturan_go_id.py\", line 77, in _rows\n    soup = BeautifulSoup(http.get(BASE + \"/cari\", params=params(cfg, word, status, page)).text, \"lxml\")\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://peraturan.go.id/cari gagal: HTTPSConnectionPool(host='peraturan.go.id', port=443): Max retries exceeded with url: /cari?PeraturanSearch%5Btentang%5D=syariah&PeraturanSearch%5Bnomor%5D=&PeraturanSearch%5Btahun%5D=&PeraturanSearch%5Bjenis_peraturan_id%5D=12&PeraturanSearch%5Bpemrakarsa_id%5D=31&PeraturanSearch%5Bstatus%5D=Berlaku (Caused by ConnectTimeoutError(<HTTPSConnection(host='peraturan.go.id', port=443) at 0x7fa6520d3800>, 'Connection to peraturan.go.id timed out. (connect timeout=60)'))\n"
    ],
-   "jumlah": 0
+   "jumlah": 34,
+   "baru": 34,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   },
   "IFSB": {
    "galat": "RuntimeError: semua halaman IFSB gagal diakses",
@@ -125,7 +143,10 @@
     "IFSB Technical Note gagal: GET https://www.ifsb.org/technical-notes/ gagal: 403 Client Error: Forbidden for url: https://www.ifsb.org/technical-notes/",
     "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 64, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ifsb.py\", line 50, in fetch\n    raise RuntimeError(\"semua halaman IFSB gagal diakses\")\nRuntimeError: semua halaman IFSB gagal diakses\n"
    ],
-   "jumlah": 0
+   "jumlah": 18,
+   "baru": 18,
+   "terakhir_berhasil": "2026-12-29T08:07:01+00:00",
+   "catatan": "Snapshot awal diambil lewat browser; situs ini menolak koneksi dari server GitHub."
   }
  }
 }

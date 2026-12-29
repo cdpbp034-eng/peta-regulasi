@@ -63,10 +63,15 @@ def to_record(name, row, det):
     m = re.search(r"Nomor\s+([\w./\-]+)\s+Tahun\s+(\d{4})", row["resmi"], re.I)
     nomor = f"{cfg[4]} {m.group(1)}/{m.group(2)}" if m else ws(row["resmi"])[:60]
     st = det.get("status", "")
-    return record(lembaga=name, nomor=nomor, judul=row["tentang"], jenis=re.sub(r"\s+Nomor.*$", "", row["resmi"]) or "Peraturan",
+    judul = row["tentang"].capitalize() if row["tentang"].isupper() else row["tentang"]  # Permenag/PMK titles come in capitals
+    return record(lembaga=name, nomor=nomor, judul=judul, jenis=re.sub(r"\s+Nomor.*$", "", row["resmi"]) or "Peraturan",
                   sektor=cfg[3], tahun=(m.group(2) if m else row["tahun"]), tanggal=det.get("tanggal", ""),
                   status=st or "Tidak diketahui", sumber_status="peraturan.go.id" if st else "Tidak tercantum",
                   url=row["url"], pdf=row["pdf"])
+
+
+def _since_2013(rows):
+    return {u: r for u, r in rows.items() if not r["tahun"].isdigit() or int(r["tahun"]) >= 2013}
 
 
 def _rows(http, cfg, status, max_pages):
@@ -79,13 +84,26 @@ def _rows(http, cfg, status, max_pages):
                 out[r["url"]] = r
             last = last_page(soup)
             page += 1
-    return out
+    return _since_2013(out)
+
+
+_down = []  # set once the site is unreachable, so the other issuers in the same run fail at once
 
 
 def fetch_for(name):
     cfg = CONFIG[name]
 
     def fetch(http, known, mode, log):
+        if _down:
+            raise RuntimeError(f"peraturan.go.id tidak terjangkau pada run ini: {_down[0]}")
+        try:
+            return _fetch(http, known, mode, log)
+        except RuntimeError as e:
+            if "HTTPSConnectionPool" in str(e) or "timed out" in str(e):
+                _down.append(str(e)[:120])
+            raise
+
+    def _fetch(http, known, mode, log):
         if mode == "quick":
             rows = _rows(http, cfg, "", 1)  # newest page only
             new = [r for u, r in rows.items() if u not in known]

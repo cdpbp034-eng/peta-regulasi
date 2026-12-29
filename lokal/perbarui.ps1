@@ -3,7 +3,8 @@
 Set-Location (Split-Path $PSScriptRoot)
 Start-Transcript -Path "lokal\log.txt" -Force | Out-Null
 $env:PYTHONIOENCODING = "utf-8"
-$src = "LPS,BAZNAS,BWI,BPJPH,Kemenag,Kemenkeu,IFSB,KNEKS"
+# IFSB menolak skrip (403) bahkan dari jaringan lokal: diperbarui manual lewat browser.
+$src = "LPS,BAZNAS,BWI,BPJPH,Kemenag,Kemenkeu,KNEKS"
 $stamp = "lokal\.full-terakhir"
 $mode = "quick"
 if (!(Test-Path $stamp) -or ((Get-Date) - (Get-Item $stamp).LastWriteTime).TotalDays -ge 7) { $mode = "full" }

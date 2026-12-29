@@ -1,56 +1,56 @@
 {
- "diperbarui": "2026-12-29T09:13:41+00:00",
+ "diperbarui": "2026-12-29T10:09:08+00:00",
  "mode": "quick",
  "total": 2620,
  "sumber": {
   "OJK": {
    "jumlah": 1178,
-   "terakhir_berhasil": "2026-12-29T09:13:10+00:00",
+   "terakhir_berhasil": "2026-12-29T10:08:33+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:10+00:00",
+   "dicoba": "2026-12-29T10:08:33+00:00",
    "log": [
     "OJK tahun semua: 10 baris dibaca"
    ]
   },
   "BI": {
    "jumlah": 731,
-   "terakhir_berhasil": "2026-12-29T09:13:11+00:00",
+   "terakhir_berhasil": "2026-12-29T10:08:34+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:11+00:00",
+   "dicoba": "2026-12-29T10:08:34+00:00",
    "log": [
     "BI: 0 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2026-12-29T09:13:15+00:00",
+   "terakhir_berhasil": "2026-12-29T10:08:40+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:15+00:00",
+   "dicoba": "2026-12-29T10:08:40+00:00",
    "log": [
     "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 263,
-   "terakhir_berhasil": "2026-12-29T09:13:31+00:00",
+   "terakhir_berhasil": "2026-12-29T10:08:59+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:31+00:00",
+   "dicoba": "2026-12-29T10:08:59+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
   },
   "PPATK": {
    "jumlah": 96,
-   "terakhir_berhasil": "2026-12-29T09:13:41+00:00",
-   "baru": 2,
+   "terakhir_berhasil": "2026-12-29T10:09:08+00:00",
+   "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:41+00:00",
+   "dicoba": "2026-12-29T10:09:08+00:00",
    "log": [
-    "PPATK: 2 dokumen baru"
+    "PPATK: 0 dokumen baru"
    ]
   },
   "KNEKS": {
@@ -63,10 +63,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2026-12-29T09:13:41+00:00",
+   "terakhir_berhasil": "2026-12-29T10:09:08+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-29T09:13:41+00:00",
+   "dicoba": "2026-12-29T10:09:08+00:00",
    "log": []
   },
   "LPS": {

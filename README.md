@@ -28,3 +28,14 @@ python tests/test_parsers.py
 python -m scraper.run quick          # atau: full
 python -m scraper.run full PPATK,KNEKS   # hanya sumber tertentu
 ```
+
+## Sumber tambahan
+
+| Lembaga | Sumber | Status |
+|---|---|---|
+| LPS, BAZNAS, BWI, BPJPH | peraturan.go.id (Ditjen PP), semua peraturan lembaga | Resmi dari peraturan.go.id |
+| Kemenag | peraturan.go.id, Permenag dengan kata kunci zakat dan wakaf | Resmi dari peraturan.go.id |
+| Kemenkeu | peraturan.go.id, PMK dengan kata kunci sektor keuangan, syariah, perbankan, penjaminan simpanan, lembaga jasa keuangan | Resmi dari peraturan.go.id |
+| IFSB | ifsb.org, standar dan technical notes (PDF bahasa Inggris) | Tidak tercantum |
+
+BEI tidak dimasukkan: idx.co.id menolak akses otomatis (tantangan Cloudflare).

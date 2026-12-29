@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from scraper import status_ojk  # noqa: E402
 from scraper.common import next_postback, record  # noqa: E402
-from scraper.sources import aaoifi, bappebti, bi, dsn, kneks, ojk, ppatk  # noqa: E402
+from scraper.sources import aaoifi, bappebti, bi, dsn, ifsb, kneks, ojk, peraturan_go_id, ppatk  # noqa: E402
 
 S = lambda h: BeautifulSoup(h, "lxml")  # noqa: E731
 
@@ -91,6 +91,33 @@ def test_ojk_status():
     status_ojk.apply([a, b, c])
     assert (a["status"], a["status_oleh"]) == ("Dicabut", "POJK 5/2025")
     assert b["status"] == "Diubah" and c["status"] == "Tidak ada catatan pencabutan"
+
+
+def test_peraturan_go_id():
+    h = """<div class="row"><div class="col-md-12"><div class="strip grid"><div class="wrapper">
+    <a class="float-right" href="/perlpnk/peraturan baznas">PERLPNK</a> <a class="wish_bt" href="/id/#">2025</a><hr>
+    <p>Peraturan Badan Amil Zakat Nasional Nomor 2 Tahun 2025</p>
+    <p><a href="/id/peraturan-baznas-no-2-tahun-2025" title="lihat detail">Pedoman Keprotokolan Badan Amil Zakat Nasional</a></p></div>
+    <ul><li>Dokumen : <a href="/files/peraturan-baznas-no-2-tahun-2025.pdf"></a></li></ul></div></div></div>
+    <ul class="pagination"><li><a href="/cari?x=1&amp;page=1">1</a></li><li><a href="/cari?x=1&amp;page=3">3</a></li></ul>"""
+    s = S(h)
+    row = peraturan_go_id.parse_list(s)[0]
+    assert peraturan_go_id.last_page(s) == 3
+    det = peraturan_go_id.parse_detail("<p>Ditetapkan Tanggal03 Oktober 2025 Pejabat StatusBerlaku Dokumen Tanggal Pengundangan09 Oktober 2025</p>")
+    assert det == {"status": "Berlaku", "tanggal": "2025-10-09"}
+    r = peraturan_go_id.to_record("BAZNAS", row, det)
+    assert (r["nomor"], r["judul"], r["tahun"], r["pdf"]) == ("Perbaznas 2/2025", "Pedoman Keprotokolan Badan Amil Zakat Nasional", "2025",
+                                                             "https://peraturan.go.id/files/peraturan-baznas-no-2-tahun-2025.pdf")
+    assert r["url"] == "https://peraturan.go.id/id/peraturan-baznas-no-2-tahun-2025" and r["sumber_status"] == "peraturan.go.id"
+
+
+def test_ifsb():
+    h = """<section><div><h2>Guiding Principles for Effective Supervision of Shariah Governance</h2><p>Adopted:</p>
+    <div class="elementor-button-wrapper"><a href="https://www.ifsb.org/wp-content/uploads/2025/07/IFSB-31-Guiding-Principles.pdf">ENGLISH</a></div>
+    <div><a href="https://www.ifsb.org/wp-content/uploads/2025/07/IFSB-31-Arabic.pdf">ARABIC</a></div></div></section>"""
+    rs = ifsb.parse_page(S(h), "Standard")
+    assert len(rs) == 1 and (rs[0]["nomor"], rs[0]["tahun"]) == ("IFSB-31", "2025")
+    assert rs[0]["judul"].startswith("Guiding Principles")
 
 
 if __name__ == "__main__":

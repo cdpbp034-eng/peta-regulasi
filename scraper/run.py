@@ -10,15 +10,17 @@ import json
 import pathlib
 import sys
 import traceback
+import types
 
 from . import status_ojk
 from .common import Http
-from .sources import aaoifi, bappebti, bi, dsn, kneks, ojk, ppatk
+from .sources import aaoifi, bappebti, bi, dsn, ifsb, kneks, ojk, peraturan_go_id, ppatk
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data" / "regulasi.json"
 META = ROOT / "docs" / "data" / "meta.json"
-SOURCES = {"OJK": ojk, "BI": bi, "DSN-MUI": dsn, "Bappebti": bappebti, "PPATK": ppatk, "KNEKS": kneks, "AAOIFI": aaoifi}
+SOURCES = {"OJK": ojk, "BI": bi, "DSN-MUI": dsn, "Bappebti": bappebti, "PPATK": ppatk, "KNEKS": kneks, "AAOIFI": aaoifi,
+           **{n: types.SimpleNamespace(fetch=peraturan_go_id.fetch_for(n)) for n in peraturan_go_id.CONFIG}, "IFSB": ifsb}
 COLS = ["lembaga", "nomor", "judul", "jenis", "sektor", "subsektor", "tahun", "tanggal", "status", "status_oleh",
         "sumber_status", "ringkasan", "url", "pdf", "teks_cabut"]
 

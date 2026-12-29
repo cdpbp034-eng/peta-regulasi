@@ -82,5 +82,23 @@ def main(mode="quick", only=None):
     print(f"total {len(rows)} regulasi")
 
 
-if __name__ == "__main__":
+def graft(ours_dir, names):
+    """Put our rows and meta for `names` onto the data files now in docs/data (pulled from GitHub)."""
+    ours = pathlib.Path(ours_dir)
+    mine, mine_meta = load(ours / DATA.name, []), load(ours / META.name, {"sumber": {}})
+    rows = [r for r in load(DATA, []) if r["lembaga"] not in names] + [r for r in mine if r["lembaga"] in names]
+    meta = load(META, {"sumber": {}})
+    for n in names:
+        if n in mine_meta["sumber"]:
+            meta["sumber"][n] = mine_meta["sumber"][n]
+    rows.sort(key=lambda r: (r["tahun"] or "", r["tanggal"] or ""), reverse=True)
+    meta.update(total=len(rows), diperbarui=now())
+    DATA.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    META.write_text(json.dumps(meta, ensure_ascii=False, indent=1), "utf-8")
+    print(f"digabung: {len(rows)} regulasi")
+
+
+if __name__ == "__main__" and len(sys.argv) > 3 and sys.argv[1] == "graft":
+    graft(sys.argv[2], set(sys.argv[3].split(",")))
+elif __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "quick", set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None)

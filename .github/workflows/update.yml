@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # LPS, BAZNAS, BWI, BPJPH, Kemenag, Kemenkeu, IFSB dan KNEKS menolak server GitHub: ditarik oleh lokal/perbarui.ps1
+  SUMBER: OJK,BI,DSN-MUI,Bappebti,PPATK,AAOIFI
+
 concurrency:
   group: update-data
   cancel-in-progress: false
@@ -37,13 +41,21 @@ jobs:
           if [ -z "$MODE" ]; then
             if [ "${{ github.event.schedule }}" = "41 19 * * 6" ]; then MODE=full; else MODE=quick; fi
           fi
-          python -m scraper.run "$MODE"
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+          python -m scraper.run "$MODE" "$SUMBER"
       - name: Simpan hasil
         run: |
           git config user.name "peta-regulasi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet && exit 0
-          git commit -m "Data regulasi $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          for i in 1 2 3; do
+            git commit -qm "Data regulasi $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push -q && exit 0
+            # komputer lokal baru saja push: ambil versinya lalu tarik ulang sumber server
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m scraper.run "$MODE" "$SUMBER"
+            git add docs/data
+            git diff --cached --quiet && exit 0
+          done
+          exit 1

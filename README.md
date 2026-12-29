@@ -34,8 +34,12 @@ python -m scraper.run full PPATK,KNEKS   # hanya sumber tertentu
 | Lembaga | Sumber | Status |
 |---|---|---|
 | LPS, BAZNAS, BWI, BPJPH | peraturan.go.id (Ditjen PP), semua peraturan lembaga | Resmi dari peraturan.go.id |
-| Kemenag | peraturan.go.id, Permenag dengan kata kunci zakat dan wakaf | Resmi dari peraturan.go.id |
-| Kemenkeu | peraturan.go.id, PMK dengan kata kunci sektor keuangan, syariah, perbankan, penjaminan simpanan, lembaga jasa keuangan | Resmi dari peraturan.go.id |
+| Kemenag | peraturan.go.id, semua Permenag sejak 2013 | Resmi dari peraturan.go.id |
+| Kemenkeu | peraturan.go.id, semua PMK sejak 2013 | Resmi dari peraturan.go.id |
 | IFSB | ifsb.org, standar dan technical notes (PDF bahasa Inggris) | Tidak tercantum |
 
 BEI tidak dimasukkan: idx.co.id menolak akses otomatis (tantangan Cloudflare).
+
+## Robot di komputer lokal
+
+peraturan.go.id, ifsb.org, dan KNEKS menolak koneksi dari server GitHub, jadi delapan sumber itu (LPS, BAZNAS, BWI, BPJPH, Kemenag, Kemenkeu, IFSB, KNEKS) ditarik oleh `lokal/perbarui.ps1` dari komputer Windows di Indonesia lewat Task Scheduler. Skrip ini menarik halaman terbaru tiap kali jalan dan menarik ulang semuanya (termasuk perubahan status) sekali seminggu. Server GitHub tetap menarik OJK, BI, DSN-MUI, Bappebti, PPATK, dan AAOIFI tiap jam.

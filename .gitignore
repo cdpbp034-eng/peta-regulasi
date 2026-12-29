@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+.venv/
+lokal/log.txt
+lokal/.full-terakhir

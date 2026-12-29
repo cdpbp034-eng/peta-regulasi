@@ -3,6 +3,7 @@
 Covers LPS, BAZNAS, BWI, BPJPH, plus Permenag and PMK filtered by topic words. `fetch_for(name)` builds the
 fetch function the runner calls for each of these names.
 """
+import datetime
 import re
 
 from bs4 import BeautifulSoup
@@ -16,15 +17,14 @@ CONFIG = {
     "BAZNAS": ("149", "", None, "Zakat, Infak, dan Sedekah", "Perbaznas"),
     "BWI": ("20", "", None, "Wakaf", "Perbwi"),
     "BPJPH": ("186", "", None, "Jaminan Produk Halal", "Peraturan BPJPH"),
-    "Kemenag": ("24", "12", ["zakat", "wakaf"], "Zakat dan Wakaf", "PMA"),
-    "Kemenkeu": ("31", "12", ["syariah", "sektor keuangan", "perbankan", "penjaminan simpanan", "lembaga jasa keuangan"],
-                 "Keuangan Negara dan Sektor Keuangan", "PMK"),
+    "Kemenag": ("24", "12", None, "Agama, Zakat, dan Wakaf", "PMA"),
+    "Kemenkeu": ("31", "12", None, "Keuangan Negara dan Sektor Keuangan", "PMK"),
 }
 
 
-def params(cfg, tentang="", status="", page=1):
+def params(cfg, tentang="", status="", page=1, tahun=""):
     pem, jenis, _, _, _ = cfg
-    p = {"PeraturanSearch[tentang]": tentang, "PeraturanSearch[nomor]": "", "PeraturanSearch[tahun]": "",
+    p = {"PeraturanSearch[tentang]": tentang, "PeraturanSearch[nomor]": "", "PeraturanSearch[tahun]": tahun,
          "PeraturanSearch[jenis_peraturan_id]": jenis, "PeraturanSearch[pemrakarsa_id]": pem, "PeraturanSearch[status]": status}
     if page > 1:
         p["page"] = str(page)
@@ -74,12 +74,12 @@ def _since_2013(rows):
     return {u: r for u, r in rows.items() if not r["tahun"].isdigit() or int(r["tahun"]) >= 2013}
 
 
-def _rows(http, cfg, status, max_pages):
+def _rows(http, cfg, status, max_pages, years=("",)):
     out = {}
-    for word in cfg[2] or [""]:
+    for word, tahun in [(w, y) for w in cfg[2] or [""] for y in years]:
         page, last = 1, 1
         while page <= min(last, max_pages):
-            soup = BeautifulSoup(http.get(BASE + "/cari", params=params(cfg, word, status, page)).text, "lxml")
+            soup = BeautifulSoup(http.get(BASE + "/cari", params=params(cfg, word, status, page, tahun)).text, "lxml")
             for r in parse_list(soup):
                 out[r["url"]] = r
             last = last_page(soup)
@@ -120,7 +120,7 @@ def fetch_for(name):
         # full: status comes from the site's own Berlaku / Tidak Berlaku filter, for every row
         out = []
         for st in ("Berlaku", "Tidak Berlaku"):
-            rows = _rows(http, cfg, st, 100)
+            rows = _rows(http, cfg, st, 100, [str(y) for y in range(2013, datetime.date.today().year + 1)])
             for r in rows.values():
                 det = {"status": st}
                 if r["url"] not in known:

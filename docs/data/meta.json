@@ -1,44 +1,44 @@
 {
- "diperbarui": "2026-12-30T21:02:53+00:00",
+ "diperbarui": "2026-12-30T22:01:55+00:00",
  "mode": "quick",
  "total": 6142,
  "sumber": {
   "OJK": {
    "jumlah": 1170,
-   "terakhir_berhasil": "2026-12-30T20:57:55+00:00",
+   "terakhir_berhasil": "2026-12-30T21:57:04+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-30T20:57:55+00:00",
+   "dicoba": "2026-12-30T21:57:04+00:00",
    "log": [
     "OJK tahun semua: 10 baris dibaca"
    ]
   },
   "BI": {
    "jumlah": 731,
-   "terakhir_berhasil": "2026-12-30T20:57:56+00:00",
+   "terakhir_berhasil": "2026-12-30T21:57:05+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-30T20:57:56+00:00",
+   "dicoba": "2026-12-30T21:57:05+00:00",
    "log": [
     "BI: 0 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2026-12-30T20:58:00+00:00",
+   "terakhir_berhasil": "2026-12-30T21:57:07+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-30T20:58:00+00:00",
+   "dicoba": "2026-12-30T21:57:07+00:00",
    "log": [
     "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 257,
-   "terakhir_berhasil": "2026-12-30T20:58:18+00:00",
+   "terakhir_berhasil": "2026-12-30T21:57:23+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-30T20:58:18+00:00",
+   "dicoba": "2026-12-30T21:57:23+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
@@ -47,10 +47,10 @@
    "jumlah": 96,
    "terakhir_berhasil": "2026-12-30T14:18:18+00:00",
    "baru": 0,
-   "galat": "RuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7fef21670da0>, 'Connection to jdih.ppatk.g",
-   "dicoba": "2026-12-30T21:02:53+00:00",
+   "galat": "RuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f54bbfd8e30>, 'Connection to jdih.ppatk.g",
+   "dicoba": "2026-12-30T22:01:55+00:00",
    "log": [
-    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ppatk.py\", line 29, in fetch\n    page_html = http.get(f\"{BASE}/dokumen?jenis=8\").text\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/common.py\", line 64, in get\n    return self._go(\"GET\", url, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7fef21670da0>, 'Connection to jdih.ppatk.go.id timed out. (connect timeout=60)'))\n"
+    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ppatk.py\", line 29, in fetch\n    page_html = http.get(f\"{BASE}/dokumen?jenis=8\").text\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/common.py\", line 64, in get\n    return self._go(\"GET\", url, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f54bbfd8e30>, 'Connection to jdih.ppatk.go.id timed out. (connect timeout=60)'))\n"
    ]
   },
   "KNEKS": {
@@ -65,10 +65,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2026-12-30T21:02:53+00:00",
+   "terakhir_berhasil": "2026-12-30T22:01:55+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-30T21:02:53+00:00",
+   "dicoba": "2026-12-30T22:01:55+00:00",
    "log": []
   },
   "LPS": {

@@ -1,54 +1,54 @@
 {
- "diperbarui": "2026-12-31T11:01:38+00:00",
+ "diperbarui": "2026-12-31T11:58:04+00:00",
  "mode": "quick",
  "total": 6144,
  "sumber": {
   "OJK": {
    "jumlah": 1170,
-   "terakhir_berhasil": "2026-12-31T11:01:08+00:00",
+   "terakhir_berhasil": "2026-12-31T11:57:29+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:08+00:00",
+   "dicoba": "2026-12-31T11:57:29+00:00",
    "log": [
     "OJK tahun semua: 10 baris dibaca"
    ]
   },
   "BI": {
    "jumlah": 733,
-   "terakhir_berhasil": "2026-12-31T11:01:11+00:00",
+   "terakhir_berhasil": "2026-12-31T11:57:32+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:11+00:00",
+   "dicoba": "2026-12-31T11:57:32+00:00",
    "log": [
     "BI: 10 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2026-12-31T11:01:13+00:00",
+   "terakhir_berhasil": "2026-12-31T11:57:35+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:13+00:00",
+   "dicoba": "2026-12-31T11:57:35+00:00",
    "log": [
     "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 257,
-   "terakhir_berhasil": "2026-12-31T11:01:29+00:00",
+   "terakhir_berhasil": "2026-12-31T11:57:54+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:29+00:00",
+   "dicoba": "2026-12-31T11:57:54+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
   },
   "PPATK": {
    "jumlah": 96,
-   "terakhir_berhasil": "2026-12-31T11:01:38+00:00",
+   "terakhir_berhasil": "2026-12-31T11:58:03+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:38+00:00",
+   "dicoba": "2026-12-31T11:58:03+00:00",
    "log": [
     "PPATK: 0 dokumen baru"
    ]
@@ -65,10 +65,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2026-12-31T11:01:38+00:00",
+   "terakhir_berhasil": "2026-12-31T11:58:03+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2026-12-31T11:01:38+00:00",
+   "dicoba": "2026-12-31T11:58:03+00:00",
    "log": []
   },
   "LPS": {

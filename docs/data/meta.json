@@ -1,5 +1,5 @@
 {
- "diperbarui": "2027-01-01T17:59:25+00:00",
+ "diperbarui": "2027-01-01T19:15:09+00:00",
  "mode": "quick",
  "total": 6146,
  "sumber": {
@@ -7,38 +7,38 @@
    "jumlah": 1172,
    "terakhir_berhasil": "2027-01-01T09:05:19+00:00",
    "baru": 0,
-   "galat": "RuntimeError: GET https://ojk.go.id/id/regulasi/default.aspx gagal: HTTPSConnectionPool(host='ojk.go.id', port=443): Max retries exceeded with url: /id/regulasi/default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='ojk.go.id', port=443) at 0x7f0c73bf6210>, 'Connection to ojk.go.id timed",
-   "dicoba": "2027-01-01T17:54:29+00:00",
+   "galat": "RuntimeError: GET https://ojk.go.id/id/regulasi/default.aspx gagal: HTTPSConnectionPool(host='ojk.go.id', port=443): Max retries exceeded with url: /id/regulasi/default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='ojk.go.id', port=443) at 0x7f629a1aa150>, 'Connection to ojk.go.id timed",
+   "dicoba": "2027-01-01T19:10:15+00:00",
    "log": [
-    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ojk.py\", line 119, in fetch\n    for page in _pages(http, y, 3 if mode == \"quick\" else 400):\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ojk.py\", line 100, in _pages\n    soup = _search(http, year)\n           ^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://ojk.go.id/id/regulasi/default.aspx gagal: HTTPSConnectionPool(host='ojk.go.id', port=443): Max retries exceeded with url: /id/regulasi/default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='ojk.go.id', port=443) at 0x7f0c73bf6210>, 'Connection to ojk.go.id timed out. (connect timeout=60)'))\n"
+    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ojk.py\", line 119, in fetch\n    for page in _pages(http, y, 3 if mode == \"quick\" else 400):\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ojk.py\", line 100, in _pages\n    soup = _search(http, year)\n           ^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://ojk.go.id/id/regulasi/default.aspx gagal: HTTPSConnectionPool(host='ojk.go.id', port=443): Max retries exceeded with url: /id/regulasi/default.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='ojk.go.id', port=443) at 0x7f629a1aa150>, 'Connection to ojk.go.id timed out. (connect timeout=60)'))\n"
    ]
   },
   "BI": {
    "jumlah": 733,
-   "terakhir_berhasil": "2027-01-01T17:54:31+00:00",
+   "terakhir_berhasil": "2027-01-01T19:10:17+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T17:54:31+00:00",
+   "dicoba": "2027-01-01T19:10:17+00:00",
    "log": [
     "BI: 10 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2027-01-01T17:54:34+00:00",
+   "terakhir_berhasil": "2027-01-01T19:10:20+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T17:54:34+00:00",
+   "dicoba": "2027-01-01T19:10:20+00:00",
    "log": [
     "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 257,
-   "terakhir_berhasil": "2027-01-01T17:54:50+00:00",
+   "terakhir_berhasil": "2027-01-01T19:10:35+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T17:54:50+00:00",
+   "dicoba": "2027-01-01T19:10:35+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
@@ -47,10 +47,10 @@
    "jumlah": 96,
    "terakhir_berhasil": "2027-01-01T14:17:24+00:00",
    "baru": 0,
-   "galat": "RuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f0c734dd520>, 'Connection to jdih.ppatk.g",
-   "dicoba": "2027-01-01T17:59:25+00:00",
+   "galat": "RuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f629a4e92b0>, 'Connection to jdih.ppatk.g",
+   "dicoba": "2027-01-01T19:15:09+00:00",
    "log": [
-    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ppatk.py\", line 29, in fetch\n    page_html = http.get(f\"{BASE}/dokumen?jenis=8\").text\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/common.py\", line 64, in get\n    return self._go(\"GET\", url, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f0c734dd520>, 'Connection to jdih.ppatk.go.id timed out. (connect timeout=60)'))\n"
+    "Traceback (most recent call last):\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/run.py\", line 122, in main\n    got = mod.fetch(http, known, src_mode, logs.append, **kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/sources/ppatk.py\", line 29, in fetch\n    page_html = http.get(f\"{BASE}/dokumen?jenis=8\").text\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/peta-regulasi/peta-regulasi/scraper/common.py\", line 64, in get\n    return self._go(\"GET\", url, **kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: GET https://jdih.ppatk.go.id/dokumen?jenis=8 gagal: HTTPSConnectionPool(host='jdih.ppatk.go.id', port=443): Max retries exceeded with url: /dokumen?jenis=8 (Caused by ConnectTimeoutError(<HTTPSConnection(host='jdih.ppatk.go.id', port=443) at 0x7f629a4e92b0>, 'Connection to jdih.ppatk.go.id timed out. (connect timeout=60)'))\n"
    ]
   },
   "KNEKS": {
@@ -65,10 +65,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2027-01-01T17:59:25+00:00",
+   "terakhir_berhasil": "2027-01-01T19:15:09+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T17:59:25+00:00",
+   "dicoba": "2027-01-01T19:15:09+00:00",
    "log": []
   },
   "LPS": {

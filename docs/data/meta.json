@@ -1,54 +1,54 @@
 {
- "diperbarui": "2027-01-01T01:29:03+00:00",
+ "diperbarui": "2027-01-01T03:05:14+00:00",
  "mode": "quick",
  "total": 6146,
  "sumber": {
   "OJK": {
    "jumlah": 1172,
-   "terakhir_berhasil": "2027-01-01T01:28:31+00:00",
+   "terakhir_berhasil": "2027-01-01T03:04:43+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:28:31+00:00",
+   "dicoba": "2027-01-01T03:04:43+00:00",
    "log": [
-    "OJK tahun semua: 0 baris dibaca"
+    "OJK tahun semua: 10 baris dibaca"
    ]
   },
   "BI": {
    "jumlah": 733,
-   "terakhir_berhasil": "2027-01-01T01:28:34+00:00",
+   "terakhir_berhasil": "2027-01-01T03:04:46+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:28:34+00:00",
+   "dicoba": "2027-01-01T03:04:46+00:00",
    "log": [
     "BI: 10 baris daftar dibaca"
    ]
   },
   "DSN-MUI": {
    "jumlah": 165,
-   "terakhir_berhasil": "2027-01-01T01:28:39+00:00",
+   "terakhir_berhasil": "2027-01-01T03:04:48+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:28:39+00:00",
+   "dicoba": "2027-01-01T03:04:48+00:00",
    "log": [
     "DSN-MUI: 0 fatwa baru"
    ]
   },
   "Bappebti": {
    "jumlah": 257,
-   "terakhir_berhasil": "2027-01-01T01:28:55+00:00",
+   "terakhir_berhasil": "2027-01-01T03:05:04+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:28:55+00:00",
+   "dicoba": "2027-01-01T03:05:04+00:00",
    "log": [
     "Bappebti: 0 peraturan baru"
    ]
   },
   "PPATK": {
    "jumlah": 96,
-   "terakhir_berhasil": "2027-01-01T01:29:03+00:00",
+   "terakhir_berhasil": "2027-01-01T03:05:14+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:29:03+00:00",
+   "dicoba": "2027-01-01T03:05:14+00:00",
    "log": [
     "PPATK: 0 dokumen baru"
    ]
@@ -65,10 +65,10 @@
   },
   "AAOIFI": {
    "jumlah": 40,
-   "terakhir_berhasil": "2027-01-01T01:29:03+00:00",
+   "terakhir_berhasil": "2027-01-01T03:05:14+00:00",
    "baru": 0,
    "galat": "",
-   "dicoba": "2027-01-01T01:29:03+00:00",
+   "dicoba": "2027-01-01T03:05:14+00:00",
    "log": []
   },
   "LPS": {
